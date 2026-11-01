@@ -5,7 +5,6 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { TeamService } from '../../teams/team.service';
 import { TeamAvatarService } from '../../teams/team-avatar.service';
 import { StandingsService } from '../../standings/standings.service';
-import { MatchRowComponent } from '../../../shared/components/match-row/match-row.component';
 import { Tournament, TOURNAMENT_STATUS_LABELS } from '../../../models/tournament.model';
 import { Match, matchWinner } from '../../../models/match.model';
 import { StandingRow } from '../../../models/standing.model';
@@ -22,17 +21,15 @@ interface Podium {
   points?: number;
 }
 
-const UPCOMING_COUNT = 3;
-
 /**
- * Tournament detail "Overview" tab: champion (once finished), progress, current leaders and the
- * next matches — the tab everyone lands on, so it should answer "where is this tournament at?"
- * at a glance. Every block hides itself when it has nothing to say.
+ * Tournament detail "Overview" tab: champion (once finished), progress and current leaders — the
+ * tab everyone lands on, so it should answer "where is this tournament at?" at a glance. Every
+ * block hides itself when it has nothing to say.
  */
 @Component({
   selector: 'app-tournament-overview',
   standalone: true,
-  imports: [MatchRowComponent, TranslatePipe],
+  imports: [TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="flex flex-col gap-4 max-w-3xl">
@@ -128,20 +125,6 @@ const UPCOMING_COUNT = 3;
         </div>
       }
 
-      @if (upcoming().length) {
-        <div class="flex flex-col gap-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-extrabold uppercase tracking-wide text-gray-500">{{ 'TOURNAMENT_OVERVIEW.NEXT_MATCHES' | translate }}</h3>
-            <button type="button" class="text-xs font-semibold text-primary-600 !min-h-0" (click)="goToTab.emit(matchesTab())">
-              {{ 'TOURNAMENT_OVERVIEW.SEE_ALL' | translate }}
-            </button>
-          </div>
-          @for (m of upcoming(); track m.id) {
-            <app-match-row [match]="m" [managers]="managers()" [avatars]="avatars()" [showRound]="tournament().type !== 'team_match'" />
-          }
-        </div>
-      }
-
       @if (tournament().description) {
         <div class="card">
           <h3 class="font-bold text-sm mb-2">{{ 'TOURNAMENT_DETAIL.ABOUT' | translate }}</h3>
@@ -176,10 +159,6 @@ export class TournamentOverviewComponent {
   );
 
   private teamById = computed(() => new Map(this.teams().map((t) => [t.id, t] as const)));
-  managers = computed(() =>
-    Object.fromEntries(this.teams().filter((t) => t.manager).map((t) => [t.id, t.manager] as const))
-  );
-  avatars = computed(() => this.teamAvatars.byId(this.teams()));
 
   private completed = computed(() => this.matches().filter((m) => m.status === 'completed'));
   completedCount = computed(() => this.completed().length);
@@ -187,27 +166,6 @@ export class TournamentOverviewComponent {
     this.matches().length ? Math.round((this.completedCount() / this.matches().length) * 100) : 0
   );
   totalGoals = computed(() => this.completed().reduce((s, m) => s + (m.homeScore ?? 0) + (m.awayScore ?? 0), 0));
-
-  /** Next unplayed matches whose two sides are already known (not "Winner of SF1" placeholders). */
-  upcoming = computed(() =>
-    this.matches()
-      .filter((m) => m.status !== 'completed' && m.homeTeamId && m.awayTeamId && this.teamById().has(m.homeTeamId) && this.teamById().has(m.awayTeamId))
-      .sort((a, b) => a.matchDate - b.matchDate)
-      .slice(0, UPCOMING_COUNT)
-  );
-
-  matchesTab = computed(() => {
-    switch (this.tournament().type) {
-      case 'team_match':
-        return 'teamMatch';
-      case 'knockout':
-        return 'finalStage';
-      case 'group_knockout':
-        return this.matches().some((m) => !m.groupName && m.status !== 'completed') ? 'finalStage' : 'groupStage';
-      default:
-        return 'fixtures';
-    }
-  });
 
   private teamPodium(teamId: string, points?: number, sub?: string): Podium | null {
     const team = this.teamById().get(teamId);

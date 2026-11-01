@@ -89,7 +89,8 @@ button, a, .tap-target {
 .sticky-tabs {
   --scroll-cover: #fff;
   position: sticky;
-  top: 0;
+  /* Sticks just under the app header (h-14, itself sticky at top 0) instead of sliding over it. */
+  top: 3.5rem;
   z-index: 20;
   @include scroll-shadows;
   /* The edge shadows already say "more tabs this way"; a scrollbar under the labels is just noise. */

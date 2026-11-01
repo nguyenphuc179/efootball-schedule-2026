@@ -289,7 +289,8 @@
     "COLLAPSE_ALL": "Collapse all",
     "MEMBER_STANDINGS": "Member standings",
     "REGENERATE_CONFIRM_TITLE": "Regenerate the schedule?",
-    "REGENERATE_CONFIRM_MESSAGE": "All {{total}} existing matches will be deleted — {{done}} of them already have results (including the clubs picked) — and a fresh schedule is created. This can't be undone."
+    "REGENERATE_CONFIRM_MESSAGE": "All {{total}} existing matches will be deleted — {{done}} of them already have results (including the clubs picked) — and a fresh schedule is created. This can't be undone.",
+    "TOTAL_POINTS": "Total points"
   },
   "FIXTURES_LIST": {
     "GENERATING": "Generating…",
@@ -677,9 +678,7 @@
     "GOALS": "Goals",
     "LEADERS": "Leaders",
     "GROUP_LEADERS": "Group leaders",
-    "SEE_STANDINGS": "Standings",
-    "NEXT_MATCHES": "Next matches",
-    "SEE_ALL": "See all"
+    "SEE_STANDINGS": "Standings"
   },
   "PLAYER": {
     "NOT_FOUND": "Player not found",

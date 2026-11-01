@@ -35,7 +35,7 @@ type FilterTab = 'all' | TournamentStatus;
           <button
             class="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap"
             [class]="activeTab() === tab.value ? 'bg-primary-500 text-white' : 'bg-white border border-gray-200 text-gray-600'"
-            (click)="activeTab.set(tab.value)"
+            (click)="pickedTab.set(tab.value)"
           >
             {{ tab.label | translate }}
           </button>
@@ -102,7 +102,16 @@ export class TournamentListComponent {
   typeLabels = TOURNAMENT_TYPE_LABELS;
   statusLabels = TOURNAMENT_STATUS_LABELS;
 
-  activeTab = signal<FilterTab>('all');
+  /** null until the user picks a tab themselves. */
+  pickedTab = signal<FilterTab | null>(null);
+
+  /** Defaults to the ongoing tournaments — what people open this page for — falling back to all
+   *  of them when nothing is in progress, rather than greeting everyone with an empty list. */
+  activeTab = computed<FilterTab>(() => {
+    const picked = this.pickedTab();
+    if (picked) return picked;
+    return this.tournaments().some((t) => t.status === 'in_progress') || !this.loaded() ? 'in_progress' : 'all';
+  });
   tabs: { label: string; value: FilterTab }[] = [
     { label: 'TOURNAMENT_LIST.TAB_ALL', value: 'all' },
     { label: 'TOURNAMENT_STATUS.IN_PROGRESS', value: 'in_progress' },

@@ -289,7 +289,8 @@
     "COLLAPSE_ALL": "Thu hết",
     "MEMBER_STANDINGS": "Xếp hạng thành viên",
     "REGENERATE_CONFIRM_TITLE": "Tạo lại lịch thi đấu?",
-    "REGENERATE_CONFIRM_MESSAGE": "Toàn bộ {{total}} trận hiện có sẽ bị xóa, trong đó {{done}} trận đã có kết quả (kể cả câu lạc bộ đã chọn), rồi tạo lịch mới từ đầu. Không thể hoàn tác."
+    "REGENERATE_CONFIRM_MESSAGE": "Toàn bộ {{total}} trận hiện có sẽ bị xóa, trong đó {{done}} trận đã có kết quả (kể cả câu lạc bộ đã chọn), rồi tạo lịch mới từ đầu. Không thể hoàn tác.",
+    "TOTAL_POINTS": "Tổng điểm"
   },
   "FIXTURES_LIST": {
     "GENERATING": "Đang tạo…",
@@ -677,9 +678,7 @@
     "GOALS": "Bàn thắng",
     "LEADERS": "Dẫn đầu",
     "GROUP_LEADERS": "Đầu bảng",
-    "SEE_STANDINGS": "Xem BXH",
-    "NEXT_MATCHES": "Trận sắp tới",
-    "SEE_ALL": "Xem tất cả"
+    "SEE_STANDINGS": "Xem BXH"
   },
   "PLAYER": {
     "NOT_FOUND": "Không tìm thấy người chơi này",

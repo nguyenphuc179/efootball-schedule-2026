@@ -51,6 +51,7 @@ import { firstValueFrom } from 'rxjs';
               @if (leader() === 'A') { <span class="material-icons text-[14px]">emoji_events</span> }
               {{ 'TEAM_MATCH.GROUP_A' | translate | uppercase }}
             </span>
+            <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400 -mb-1">{{ 'TEAM_MATCH.TOTAL_POINTS' | translate }}</div>
             <div
               class="text-5xl sm:text-7xl font-black leading-none tabular-nums"
               [style.color]="'#60a5fa'"
@@ -84,6 +85,7 @@ import { firstValueFrom } from 'rxjs';
               @if (leader() === 'B') { <span class="material-icons text-[14px]">emoji_events</span> }
               {{ 'TEAM_MATCH.GROUP_B' | translate | uppercase }}
             </span>
+            <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400 -mb-1">{{ 'TEAM_MATCH.TOTAL_POINTS' | translate }}</div>
             <div
               class="text-5xl sm:text-7xl font-black leading-none tabular-nums"
               [style.color]="'#f472b6'"
