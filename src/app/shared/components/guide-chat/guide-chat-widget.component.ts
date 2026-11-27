@@ -26,7 +26,7 @@ import { GuideChatService } from '../../../core/services/guide-chat.service';
               <span class="material-icons text-[18px]">smart_toy</span>
             </span>
             <div class="min-w-0">
-              <div class="font-bold text-sm truncate">{{ 'GUIDE_CHAT.TITLE' | translate }}</div>
+              <div class="font-semibold text-sm truncate">{{ 'GUIDE_CHAT.TITLE' | translate }}</div>
               <div class="text-[10px] text-gray-400 truncate">{{ chat.currentModel() }}</div>
             </div>
           </div>
@@ -109,7 +109,7 @@ import { GuideChatService } from '../../../core/services/guide-chat.service';
     @if (!open()) {
       <button
         type="button"
-        class="fixed z-40 bottom-20 md:bottom-6 right-4 md:right-6 w-12 h-12 md:w-14 md:h-14 rounded-full bg-primary-600 text-white shadow-xl flex items-center justify-center active:scale-95 transition-all duration-200"
+        class="fixed z-40 bottom-20 md:bottom-6 right-4 md:right-6 w-12 h-12 md:w-14 md:h-14 rounded-full bg-primary-600 text-white shadow-xl flex items-center justify-center active:scale-95 transition-transform duration-200"
         [class.translate-y-24]="fabHidden()"
         [class.opacity-0]="fabHidden()"
         [class.pointer-events-none]="fabHidden()"

@@ -16,7 +16,7 @@ export interface ConfirmDialogData {
   imports: [MatDialogModule, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <h2 mat-dialog-title class="font-bold">{{ data.title }}</h2>
+    <h2 mat-dialog-title class="font-semibold">{{ data.title }}</h2>
     <mat-dialog-content class="text-gray-600">{{ data.message }}</mat-dialog-content>
     <mat-dialog-actions align="end" class="!px-4 !pb-4">
       <button class="btn-secondary mr-2" (click)="dialogRef.close(false)">{{ data.cancelLabel ?? ('COMMON.CANCEL' | translate) }}</button>

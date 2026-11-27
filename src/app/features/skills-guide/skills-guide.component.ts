@@ -93,14 +93,14 @@ const normalize = (s: string) =>
     <div class="app-content-area">
       <!-- Hero -->
       <div
-        class="px-4 pt-8 pb-6 flex flex-col items-center text-center gap-2 bg-gradient-to-b from-primary-500/15 to-transparent"
+        class="px-4 pt-8 pb-6 flex flex-col items-center text-center gap-2"
       >
         <span
           class="w-14 h-14 rounded-2xl bg-primary-500 text-white flex items-center justify-center shadow-card"
         >
           <span class="material-icons text-[30px]">auto_awesome</span>
         </span>
-        <h1 class="text-2xl font-extrabold">Bộ kỹ năng eFootball</h1>
+        <h1 class="text-2xl font-semibold">Bộ kỹ năng eFootball</h1>
         <p class="text-sm text-gray-500 max-w-md">
           Tên Skill giữ nguyên tiếng Anh · Điều kiện kích hoạt, hiệu ứng và cơ
           chế giải thích bằng tiếng Việt.
@@ -233,7 +233,7 @@ const normalize = (s: string) =>
                 </div>
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-1 mb-1">
-                    <span class="text-[10px] font-bold text-gray-400"
+                    <span class="text-[10px] font-semibold text-gray-400"
                       >#{{ s.id < 10 ? "0" + s.id : s.id }}</span
                     >
                     <span class="badge !text-[10px]" [class]="tierBadge[s.tier]">{{
@@ -248,7 +248,7 @@ const normalize = (s: string) =>
                       {{ familyLabel[s.family] }}
                     </span>
                   </div>
-                  <h2 class="font-extrabold leading-tight">{{ s.name }}</h2>
+                  <h2 class="font-semibold leading-tight">{{ s.name }}</h2>
                 </div>
               </div>
 
@@ -260,7 +260,7 @@ const normalize = (s: string) =>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div class="rounded-lg bg-surface-muted p-2.5">
                   <div
-                    class="text-[10px] font-extrabold uppercase tracking-wide text-gray-400 flex items-center gap-1 mb-0.5"
+                    class="text-[10px] font-semibold text-gray-400 flex items-center gap-1 mb-0.5"
                   >
                     <span class="material-icons text-[13px]">bolt</span> Khi
                     kích hoạt
@@ -269,7 +269,7 @@ const normalize = (s: string) =>
                 </div>
                 <div class="rounded-lg bg-primary-50 p-2.5">
                   <div
-                    class="text-[10px] font-extrabold uppercase tracking-wide text-primary-700 flex items-center gap-1 mb-0.5"
+                    class="text-[10px] font-semibold text-primary-700 flex items-center gap-1 mb-0.5"
                   >
                     <span class="material-icons text-[13px]">trending_up</span>
                     Hiệu ứng chính
@@ -290,11 +290,11 @@ const normalize = (s: string) =>
                 </summary>
                 <div class="flex flex-col gap-2 pt-2 text-xs">
                   <div>
-                    <div class="font-bold text-gray-700 mb-0.5">Giải thích</div>
+                    <div class="font-semibold text-gray-700 mb-0.5">Giải thích</div>
                     <p class="text-gray-600 skill-rich" [innerHTML]="s.explanation"></p>
                   </div>
                   <div>
-                    <div class="font-bold text-gray-700 mb-0.5">
+                    <div class="font-semibold text-gray-700 mb-0.5">
                       Cơ chế / công thức
                     </div>
                     <p class="text-gray-600 skill-rich" [innerHTML]="s.mechanism"></p>
@@ -319,7 +319,7 @@ const normalize = (s: string) =>
         @if (skills().length && !filtered().length) {
           <div class="card text-center py-10 flex flex-col items-center gap-1">
             <span class="material-icons text-gray-300 text-[36px]">search_off</span>
-            <div class="font-bold text-sm">Không tìm thấy Skill phù hợp</div>
+            <div class="font-semibold text-sm">Không tìm thấy Skill phù hợp</div>
             <p class="text-xs text-gray-500">
               Thử từ khóa khác hoặc chọn “Xóa bộ lọc”.
             </p>

@@ -11,7 +11,7 @@ import { MembersComponent } from './members.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="app-content-area px-4 pt-4 max-w-2xl mx-auto">
-      <h1 class="text-xl font-extrabold mb-4">{{ 'MEMBERS.TITLE' | translate }}</h1>
+      <h1 class="text-xl font-semibold mb-4">{{ 'MEMBERS.TITLE' | translate }}</h1>
       <app-members [page]="true" />
     </div>
   `,

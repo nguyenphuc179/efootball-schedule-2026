@@ -19,7 +19,7 @@ import { playerLabel } from '../../../shared/utils/player-label.util';
   template: `
     @if (matrix().rows.length > 0 && matrix().cols.length > 0) {
       <div class="flex flex-col gap-2 mb-6">
-        <h3 class="text-sm font-extrabold uppercase tracking-wide text-gray-700">{{ 'TEAM_MATCH.H2H_TITLE' | translate }}</h3>
+        <h3 class="text-sm font-semibold text-gray-700">{{ 'TEAM_MATCH.H2H_TITLE' | translate }}</h3>
         <div class="hscroll-table card !p-0">
           <table class="text-sm">
             <thead class="text-gray-400 text-[11px]">
@@ -37,7 +37,7 @@ import { playerLabel } from '../../../shared/utils/player-label.util';
                   @for (col of matrix().cols; track col.id) {
                     <td class="py-2 px-2 text-center">
                       @if (cell(row.id, col.id); as c) {
-                        <span class="inline-block min-w-[3rem] rounded px-1.5 py-0.5 text-xs font-bold tabular-nums" [class]="cellClass(c)">
+                        <span class="inline-block min-w-[3rem] rounded px-1.5 py-0.5 text-xs font-semibold tabular-nums" [class]="cellClass(c)">
                           {{ c.rowGoals }} - {{ c.colGoals }}
                         </span>
                       } @else {

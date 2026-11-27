@@ -55,7 +55,7 @@ interface OpponentStat {
         @let p = player()!;
         <!-- Header -->
         <div class="flex items-center gap-4 mb-5">
-          <span class="w-20 h-20 rounded-full overflow-hidden shrink-0 flex items-center justify-center text-2xl font-black" [style.background-color]="avatar().bg" [style.color]="avatar().fg">
+          <span class="w-20 h-20 rounded-full overflow-hidden shrink-0 flex items-center justify-center text-2xl font-semibold" [style.background-color]="avatar().bg" [style.color]="avatar().fg">
             @if (portrait(); as url) {
               <img [src]="url" [alt]="p.manager" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
             } @else {
@@ -63,11 +63,11 @@ interface OpponentStat {
             }
           </span>
           <div class="min-w-0 flex-1">
-            <h1 class="text-2xl font-black tracking-tight truncate">{{ p.manager }}</h1>
+            <h1 class="text-2xl font-semibold tracking-tight truncate">{{ p.manager }}</h1>
             <div class="text-sm text-gray-400 mt-0.5">
               {{ 'PLAYER.RANK' | translate: { rank: rank(), total: total() } }} · {{ p.points }} {{ 'STANDINGS.PTS_ABBR' | translate }}
             </div>
-            <a [routerLink]="['/head-to-head']" [queryParams]="{ a: key() }" class="inline-flex items-center gap-1 mt-2 text-xs font-bold text-primary-600 no-underline !min-h-0">
+            <a [routerLink]="['/head-to-head']" [queryParams]="{ a: key() }" class="inline-flex items-center gap-1 mt-2 text-xs font-semibold text-primary-600 no-underline !min-h-0">
               <span class="material-icons text-[16px]">compare_arrows</span>{{ 'PLAYER.COMPARE' | translate }}
             </a>
           </div>
@@ -76,29 +76,29 @@ interface OpponentStat {
         <!-- Record -->
         <div class="grid grid-cols-4 gap-2 mb-6">
           <div class="card !p-3 text-center">
-            <div class="text-xl font-black leading-none">{{ p.played }}</div>
+            <div class="text-xl font-semibold leading-none">{{ p.played }}</div>
             <div class="text-[11px] text-gray-400 mt-1">{{ 'MY_OVERVIEW.PLAYED' | translate }}</div>
           </div>
           <div class="card !p-3 text-center">
-            <div class="text-xl font-black leading-none whitespace-nowrap"><span class="text-primary-600">{{ p.wins }}</span>-{{ p.draws }}-<span class="text-accent-red">{{ p.losses }}</span></div>
+            <div class="text-xl font-semibold leading-none whitespace-nowrap"><span class="text-primary-600">{{ p.wins }}</span>-{{ p.draws }}-<span class="text-accent-red">{{ p.losses }}</span></div>
             <div class="text-[11px] text-gray-400 mt-1">{{ 'MY_OVERVIEW.RECORD_LABEL' | translate }}</div>
           </div>
           <div class="card !p-3 text-center">
-            <div class="text-xl font-black leading-none">{{ winRate() }}%</div>
+            <div class="text-xl font-semibold leading-none">{{ winRate() }}%</div>
             <div class="text-[11px] text-gray-400 mt-1">{{ 'MY_OVERVIEW.WIN_RATE' | translate }}</div>
           </div>
           <div class="card !p-3 text-center">
-            <div class="text-xl font-black leading-none" [class]="p.goalDifference > 0 ? 'text-primary-600' : p.goalDifference < 0 ? 'text-accent-red' : ''">{{ p.goalDifference > 0 ? '+' : '' }}{{ p.goalDifference }}</div>
+            <div class="text-xl font-semibold leading-none" [class]="p.goalDifference > 0 ? 'text-primary-600' : p.goalDifference < 0 ? 'text-accent-red' : ''">{{ p.goalDifference > 0 ? '+' : '' }}{{ p.goalDifference }}</div>
             <div class="text-[11px] text-gray-400 mt-1">{{ 'MY_OVERVIEW.GOAL_DIFF' | translate }}</div>
           </div>
         </div>
 
         @if (trophies().length) {
           <section class="mb-6">
-            <h2 class="text-sm font-extrabold uppercase tracking-wide text-gray-500 mb-2">{{ 'RANKING.DETAIL_TROPHIES' | translate }}</h2>
+            <h2 class="text-sm font-semibold text-gray-500 mb-2">{{ 'RANKING.DETAIL_TROPHIES' | translate }}</h2>
             <div class="flex flex-wrap gap-2">
               @for (c of trophies(); track c.id) {
-                <span class="inline-flex items-center gap-1.5 rounded-full font-bold text-xs px-3 py-1.5 border text-amber-700" style="background-image: linear-gradient(90deg, rgba(245,166,35,0.28), rgba(245,166,35,0.08)); border-color: rgba(245,166,35,0.45)">
+                <span class="inline-flex items-center gap-1.5 rounded-full font-semibold text-xs px-3 py-1.5 border bg-amber-50 border-amber-200 text-amber-700">
                   <span class="material-icons text-[16px] text-accent-amber">emoji_events</span>
                   {{ 'MY_OVERVIEW.SEASON_TROPHY' | translate: { season: c.season, club: c.club } }}
                 </span>
@@ -108,7 +108,7 @@ interface OpponentStat {
         }
 
         <section class="mb-6">
-          <h2 class="text-sm font-extrabold uppercase tracking-wide text-gray-500 mb-2">{{ 'RANKING.DETAIL_HISTORY' | translate }}</h2>
+          <h2 class="text-sm font-semibold text-gray-500 mb-2">{{ 'RANKING.DETAIL_HISTORY' | translate }}</h2>
           @if (seasons().length === 0) {
             <p class="text-sm text-gray-400">{{ 'RANKING.DETAIL_HISTORY_EMPTY' | translate }}</p>
           } @else {
@@ -120,8 +120,8 @@ interface OpponentStat {
                     <div class="text-xs text-gray-400 truncate">{{ h.teamName }} · {{ h.wins }}-{{ h.draws }}-{{ h.losses }}</div>
                   </div>
                   <span class="text-right shrink-0 leading-none">
-                    <span class="font-black text-sm">{{ h.points }}</span>
-                    <span class="block text-[9px] text-gray-400 uppercase tracking-wide">{{ 'STANDINGS.PTS_ABBR' | translate }}</span>
+                    <span class="font-semibold text-sm">{{ h.points }}</span>
+                    <span class="block text-[9px] text-gray-400">{{ 'STANDINGS.PTS_ABBR' | translate }}</span>
                   </span>
                 </a>
               }
@@ -131,7 +131,7 @@ interface OpponentStat {
 
         @if (clubs().length) {
           <section class="mb-6">
-            <h2 class="text-sm font-extrabold uppercase tracking-wide text-gray-500 mb-2">{{ 'PLAYER.FAVORITE_CLUBS' | translate }}</h2>
+            <h2 class="text-sm font-semibold text-gray-500 mb-2">{{ 'PLAYER.FAVORITE_CLUBS' | translate }}</h2>
             <div class="card !p-0 flex flex-col divide-y divide-gray-100">
               @for (c of clubs(); track c.club) {
                 <div class="flex items-center gap-3 px-4 py-2.5">
@@ -146,13 +146,13 @@ interface OpponentStat {
 
         @if (opponents().length) {
           <section class="mb-6">
-            <h2 class="text-sm font-extrabold uppercase tracking-wide text-gray-500 mb-2">{{ 'PLAYER.VS_OPPONENTS' | translate }}</h2>
+            <h2 class="text-sm font-semibold text-gray-500 mb-2">{{ 'PLAYER.VS_OPPONENTS' | translate }}</h2>
             <div class="card !p-0 flex flex-col divide-y divide-gray-100">
               @for (o of opponents(); track o.key) {
                 <a [routerLink]="['/head-to-head']" [queryParams]="{ a: key(), b: o.key }" class="flex items-center gap-3 px-4 py-2.5 no-underline text-inherit">
                   <span class="flex-1 min-w-0 text-sm font-semibold truncate">{{ o.name }}</span>
                   <span class="text-xs text-gray-400 shrink-0">{{ 'PLAYER.TIMES' | translate: { count: o.played } }}</span>
-                  <span class="text-sm font-black tabular-nums shrink-0 w-16 text-right">
+                  <span class="text-sm font-semibold tabular-nums shrink-0 w-16 text-right">
                     <span class="text-primary-600">{{ o.wins }}</span>-{{ o.draws }}-<span class="text-accent-red">{{ o.losses }}</span>
                   </span>
                   <span class="material-icons text-[18px] text-gray-300 shrink-0">chevron_right</span>
@@ -163,17 +163,17 @@ interface OpponentStat {
         }
 
         <section class="mb-6">
-          <h2 class="text-sm font-extrabold uppercase tracking-wide text-gray-500 mb-2">{{ 'PLAYER.RECENT_MATCHES' | translate }}</h2>
+          <h2 class="text-sm font-semibold text-gray-500 mb-2">{{ 'PLAYER.RECENT_MATCHES' | translate }}</h2>
           @for (pm of shownMatches(); track pm.match.id) {
             <div class="flex items-center gap-2.5 py-2 border-b border-gray-100 last:border-0">
-              <span class="w-6 h-6 rounded-md text-[11px] font-black flex items-center justify-center shrink-0" [class]="outcomeClass(pm)">{{ 'MY_OVERVIEW.OUTCOME_' + pm.result | translate }}</span>
+              <span class="w-6 h-6 rounded-md text-[11px] font-semibold flex items-center justify-center shrink-0" [class]="outcomeClass(pm)">{{ 'MY_OVERVIEW.OUTCOME_' + pm.result | translate }}</span>
               <div class="flex-1 min-w-0 leading-tight">
                 <div class="text-sm font-semibold truncate">{{ 'PLAYER.VS' | translate }} {{ pm.opponentName }}</div>
                 <div class="text-[11px] text-gray-400 truncate">
                   {{ tournamentName(pm.match.tournamentId) }}@if (pm.club || pm.opponentClub) { · {{ pm.club || '?' }} vs {{ pm.opponentClub || '?' }} }
                 </div>
               </div>
-              <span class="text-sm font-extrabold tabular-nums whitespace-nowrap shrink-0" [class]="pm.result === 'W' ? 'text-primary-600' : pm.result === 'L' ? 'text-accent-red' : 'text-gray-500'">{{ score(pm) }}</span>
+              <span class="text-sm font-semibold tabular-nums whitespace-nowrap shrink-0" [class]="pm.result === 'W' ? 'text-primary-600' : pm.result === 'L' ? 'text-accent-red' : 'text-gray-500'">{{ score(pm) }}</span>
             </div>
           } @empty {
             <p class="text-sm text-gray-400">{{ 'PROFILE.NO_HISTORY' | translate }}</p>

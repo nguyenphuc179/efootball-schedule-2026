@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TelegramSendButtonComponent } from '../../telegram/telegram-send-button.component';
 import { MatchService } from '../../fixtures/match.service';
 import { TeamService } from '../../teams/team.service';
 import { StandingsService } from '../../standings/standings.service';
@@ -15,21 +16,25 @@ import { compareGroups, computeGroupStats } from './group-stats.util';
 import { playerLabel } from '../../../shared/utils/player-label.util';
 import { StandingsTable, StandingsTableRow, downloadBlob, renderStandingsPng, shareImage } from './team-match-export.util';
 
-/** "Download" + "Share" buttons for the team_match standings tab — the tables become one PNG. */
+/** "Download" + "Share" buttons for the standings tab — the tables become one PNG. Used by every
+ *  tournament type: team_match gets its four tables, the others one table per group. */
 @Component({
   selector: 'app-standings-export',
   standalone: true,
-  imports: [CommonModule, TranslatePipe],
+  imports: [CommonModule, TranslatePipe, TelegramSendButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="flex flex-col items-end gap-1">
-      <div class="flex items-center justify-end gap-2">
-        <button class="btn-secondary flex items-center gap-1.5 !py-2 !px-4 text-sm" (click)="download()">
+    <!-- Hidden until the standings have loaded: an image of empty tables is useless, and the
+         Telegram capture tool (data-export) waits for this button to know the data is ready. -->
+    <div class="flex flex-col items-end gap-1" [class.hidden]="tables().length === 0">
+      <div class="flex items-center justify-end gap-2 flex-wrap">
+        <button data-export="standings" class="btn-secondary flex items-center gap-1.5 !py-2 !px-4 text-sm" (click)="download()">
           <span class="material-icons text-[18px]">download</span>{{ 'TEAM_MATCH.DOWNLOAD' | translate }}
         </button>
         <button class="btn-secondary flex items-center gap-1.5 !py-2 !px-4 text-sm" (click)="share()">
           <span class="material-icons text-[18px]">share</span>{{ 'TEAM_MATCH.SHARE' | translate }}
         </button>
+        <app-telegram-send-button [render]="imageFn" [caption]="title()" [filename]="title() + '.png'" />
       </div>
       @if (message(); as msg) {
         <p class="text-xs text-primary-700 text-right max-w-md">{{ msg }}</p>
@@ -84,7 +89,7 @@ export class StandingsExportComponent {
   }
 
   /** Same four tables as the on-screen tab: Team A vs B, everyone, then Team A and Team B alone. */
-  private tables = computed((): StandingsTable[] => {
+  tables = computed((): StandingsTable[] => {
     this.translate.currentLang();
     const t = (k: string) => this.translate.instant(k);
     const head = {
@@ -94,6 +99,20 @@ export class StandingsExportComponent {
       gd: '+/-',
       points: t('STANDINGS.PTS_ABBR').toUpperCase(),
     };
+    // Individual tournaments: one table per group (a single table without groups), as on screen.
+    if (this.tournament() && this.tournament()!.type !== 'team_match') {
+      const byGroup = new Map<string | null, StandingRow[]>();
+      for (const r of this.rows()) byGroup.set(r.groupName, [...(byGroup.get(r.groupName) ?? []), r]);
+      return [...byGroup.entries()]
+        .sort((a, b) => (a[0] ?? '').localeCompare(b[0] ?? ''))
+        .map(([name, rows]) => ({
+          title: name ?? t('TOURNAMENT_DETAIL.TAB_STANDINGS'),
+          color: '#34d27b',
+          head,
+          rows: [...rows].sort((x, y) => x.position - y.position).map((r, i) => this.playerRow(r, i + 1)),
+        }));
+    }
+
     const teams = this.teams();
     const aIds = new Set(teams.filter((x) => teamGroup(x) === 'A').map((x) => x.id));
     const bIds = new Set(teams.filter((x) => teamGroup(x) === 'B').map((x) => x.id));
@@ -147,7 +166,10 @@ export class StandingsExportComponent {
     return tables;
   });
 
-  private title(): string {
+  /** Bound to the Telegram button so it sends the same image as Download. */
+  imageFn = () => this.image();
+
+  title(): string {
     const name = this.tournament()?.name ?? 'Team battle';
     return name + ' - ' + this.translate.instant('TOURNAMENT_DETAIL.TAB_STANDINGS');
   }

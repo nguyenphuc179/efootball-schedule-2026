@@ -24,17 +24,17 @@ interface GroupRow extends GroupStats {
   template: `
     @if (rows().length > 0) {
       <div class="flex flex-col gap-2">
-        <h3 class="text-sm font-extrabold uppercase tracking-wide text-gray-700">{{ 'TEAM_MATCH.GROUP_STANDINGS' | translate }}</h3>
+        <h3 class="text-sm font-semibold text-gray-700">{{ 'TEAM_MATCH.GROUP_STANDINGS' | translate }}</h3>
         <div class="hscroll-table card !p-0">
           <table class="w-full text-sm">
-            <thead class="text-gray-400 text-[11px] uppercase">
+            <thead class="text-gray-400 text-xs">
               <tr class="border-b border-gray-100">
                 <th class="text-left py-2 pl-3 pr-1 w-9">#</th>
                 <th class="text-left py-2 px-1">{{ 'TEAM_FORM.GROUP' | translate }}</th>
                 <th class="py-2 px-2">{{ 'STANDINGS_VIEW.PLD' | translate }}</th>
                 <th class="py-2 px-2 whitespace-nowrap">{{ 'STANDINGS_VIEW.W_D_L' | translate }}</th>
                 <th class="py-2 px-2">+/-</th>
-                <th class="py-2 px-3 text-gray-500 font-bold">{{ 'STANDINGS.PTS_ABBR' | translate }}</th>
+                <th class="py-2 px-3 text-gray-500 font-semibold">{{ 'STANDINGS.PTS_ABBR' | translate }}</th>
               </tr>
             </thead>
             <tbody>
@@ -42,7 +42,7 @@ interface GroupRow extends GroupStats {
                 <tr class="border-b border-gray-50 last:border-0">
                   <td class="py-2 pl-3 pr-1">
                     <span
-                      class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold"
+                      class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold"
                       [class]="row.position === 1 && row.played > 0 ? 'bg-amber-100 text-amber-700' : 'text-gray-500'"
                     >{{ row.position }}</span>
                   </td>
@@ -58,7 +58,7 @@ interface GroupRow extends GroupStats {
                       <span class="hidden sm:inline">(</span>{{ row.goalDifference > 0 ? '+' : '' }}{{ row.goalDifference }}<span class="hidden sm:inline">)</span>
                     </span>
                   </td>
-                  <td class="py-2 px-3 text-center font-extrabold">{{ row.points }}</td>
+                  <td class="py-2 px-3 text-center font-semibold">{{ row.points }}</td>
                 </tr>
               }
             </tbody>

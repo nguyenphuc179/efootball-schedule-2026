@@ -37,7 +37,7 @@ interface NavItem {
               [class]="rla.isActive ? 'text-primary-600' : 'text-gray-500'"
             >
               <span class="material-icons text-[22px] leading-none">{{ item.icon }}</span>
-              <span class="text-[11px] mt-1" [class]="rla.isActive ? 'font-bold' : 'font-medium'">{{ item.label | translate }}</span>
+              <span class="text-[11px] mt-1" [class]="rla.isActive ? 'font-semibold' : 'font-medium'">{{ item.label | translate }}</span>
             </a>
           </li>
         }

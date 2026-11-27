@@ -19,7 +19,7 @@ import { AuthService } from '../../../core/services/auth.service';
         <button class="w-9 h-9 flex items-center justify-center" (click)="cancel()">
           <span class="material-icons">close</span>
         </button>
-        <h1 class="font-bold">{{ 'POLL_FORM.CREATE_TITLE' | translate }}</h1>
+        <h1 class="font-semibold">{{ 'POLL_FORM.CREATE_TITLE' | translate }}</h1>
         <button class="text-primary-600 font-semibold disabled:text-gray-300" [disabled]="form.invalid || isSaving()" (click)="save()">
           {{ (isSaving() ? 'COMMON.SAVING' : 'COMMON.SAVE') | translate }}
         </button>

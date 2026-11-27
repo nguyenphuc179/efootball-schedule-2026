@@ -12,6 +12,7 @@ import { Team, teamGroup } from '../../../models/team.model';
 import { TeamAvatar } from '../../../shared/utils/team-avatar.util';
 import { playerLabel } from '../../../shared/utils/player-label.util';
 import { GroupKey, GroupStats, compareGroups, computeGroupStats } from '../team-match/group-stats.util';
+import { deChampion } from '../../fixtures/double-elim.util';
 
 interface Podium {
   key: string;
@@ -35,15 +36,14 @@ interface Podium {
     <div class="flex flex-col gap-4 max-w-3xl">
       @if (champion(); as c) {
         <div
-          class="card !p-5 flex items-center gap-4 border"
-          style="background-image: linear-gradient(120deg, rgba(245,166,35,0.28), rgba(245,166,35,0.06) 70%); border-color: rgba(245,166,35,0.5)"
+          class="card !p-5 flex items-center gap-4 border bg-amber-50 border-amber-200"
         >
           <span class="relative shrink-0">
             @if (c.avatar.src) {
               <img [src]="c.avatar.src" alt="" class="w-16 h-16 rounded-full object-cover" style="box-shadow: 0 0 0 3px #f5a623" referrerpolicy="no-referrer" />
             } @else {
               <span
-                class="w-16 h-16 rounded-full flex items-center justify-center text-lg font-black"
+                class="w-16 h-16 rounded-full flex items-center justify-center text-lg font-semibold"
                 style="box-shadow: 0 0 0 3px #f5a623"
                 [style.background-color]="c.avatar.bg"
                 [style.color]="c.avatar.fg"
@@ -54,8 +54,8 @@ interface Podium {
             </span>
           </span>
           <div class="min-w-0">
-            <div class="text-[11px] font-extrabold uppercase tracking-widest text-amber-600">{{ 'TOURNAMENT_OVERVIEW.CHAMPION' | translate }}</div>
-            <div class="text-xl font-black truncate">{{ c.label }}</div>
+            <div class="text-[11px] font-semibold text-amber-600">{{ 'TOURNAMENT_OVERVIEW.CHAMPION' | translate }}</div>
+            <div class="text-xl font-semibold truncate">{{ c.label }}</div>
             @if (c.sub) {
               <div class="text-xs text-gray-500 truncate">{{ c.sub }}</div>
             }
@@ -65,18 +65,18 @@ interface Podium {
 
       <div class="card">
         <div class="flex items-center justify-between gap-2 mb-2">
-          <h3 class="font-bold text-sm">{{ 'TOURNAMENT_OVERVIEW.PROGRESS' | translate }}</h3>
+          <h3 class="font-semibold text-sm">{{ 'TOURNAMENT_OVERVIEW.PROGRESS' | translate }}</h3>
           <span class="badge" [class]="tournament().status === 'completed' ? 'bg-accent-red text-white' : 'bg-accent-amber text-white'">
             {{ statusLabels[tournament().status] | translate }}
           </span>
         </div>
         @if (matches().length) {
           <div class="flex items-baseline gap-1.5">
-            <span class="text-2xl font-black tabular-nums">{{ completedCount() }}</span>
+            <span class="text-2xl font-semibold tabular-nums">{{ completedCount() }}</span>
             <span class="text-sm text-gray-400">/ {{ matches().length }} {{ 'TOURNAMENT_OVERVIEW.MATCHES_PLAYED' | translate }}</span>
           </div>
           <div class="h-2 rounded-full bg-gray-200 overflow-hidden mt-2">
-            <div class="h-full rounded-full bg-primary-500 transition-all" [style.width.%]="progressPct()"></div>
+            <div class="h-full rounded-full bg-primary-500" [style.width.%]="progressPct()"></div>
           </div>
         } @else {
           <p class="text-sm text-gray-400">{{ 'TOURNAMENT_OVERVIEW.NO_FIXTURES' | translate }}</p>
@@ -84,11 +84,11 @@ interface Podium {
         <div class="grid grid-cols-2 gap-3 mt-4 text-sm">
           <div>
             <div class="text-gray-400 text-xs">{{ 'ADMIN_OVERVIEW.TEAMS' | translate }}</div>
-            <div class="font-bold">{{ teams().length || tournament().numberOfTeams }}</div>
+            <div class="font-semibold">{{ teams().length || tournament().numberOfTeams }}</div>
           </div>
           <div>
             <div class="text-gray-400 text-xs">{{ 'TOURNAMENT_OVERVIEW.GOALS' | translate }}</div>
-            <div class="font-bold">{{ totalGoals() }}</div>
+            <div class="font-semibold">{{ totalGoals() }}</div>
           </div>
         </div>
       </div>
@@ -96,7 +96,7 @@ interface Podium {
       @if (tournament().status !== 'completed' && leaders().length) {
         <div class="card">
           <div class="flex items-center justify-between gap-2 mb-3">
-            <h3 class="font-bold text-sm">{{ leadersTitle() | translate }}</h3>
+            <h3 class="font-semibold text-sm">{{ leadersTitle() | translate }}</h3>
             <button type="button" class="text-xs font-semibold text-primary-600 !min-h-0" (click)="goToTab.emit('standings')">
               {{ 'TOURNAMENT_OVERVIEW.SEE_STANDINGS' | translate }}
             </button>
@@ -104,11 +104,11 @@ interface Podium {
           <div class="flex flex-col gap-2.5">
             @for (l of leaders(); track l.key; let i = $index) {
               <div class="flex items-center gap-3">
-                <span class="w-6 text-center text-sm font-black" [class]="i === 0 ? 'text-amber-500' : 'text-gray-400'">{{ isGroupLeaders() ? '' : i + 1 }}</span>
+                <span class="w-6 text-center text-sm font-semibold" [class]="i === 0 ? 'text-amber-500' : 'text-gray-400'">{{ isGroupLeaders() ? '' : i + 1 }}</span>
                 @if (l.avatar.src) {
                   <img [src]="l.avatar.src" alt="" class="w-8 h-8 rounded-full object-cover shrink-0" referrerpolicy="no-referrer" />
                 } @else {
-                  <span class="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0" [style.background-color]="l.avatar.bg" [style.color]="l.avatar.fg">{{ l.avatar.initials }}</span>
+                  <span class="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-semibold shrink-0" [style.background-color]="l.avatar.bg" [style.color]="l.avatar.fg">{{ l.avatar.initials }}</span>
                 }
                 <div class="flex-1 min-w-0 leading-tight">
                   <div class="text-sm font-semibold truncate">{{ l.label }}</div>
@@ -117,7 +117,7 @@ interface Podium {
                   }
                 </div>
                 @if (l.points != null) {
-                  <span class="text-sm font-black tabular-nums shrink-0">{{ l.points }} <span class="text-[10px] font-bold text-gray-400">{{ 'STANDINGS.PTS_ABBR' | translate }}</span></span>
+                  <span class="text-sm font-semibold tabular-nums shrink-0">{{ l.points }} <span class="text-[10px] font-semibold text-gray-400">{{ 'STANDINGS.PTS_ABBR' | translate }}</span></span>
                 }
               </div>
             }
@@ -127,7 +127,7 @@ interface Podium {
 
       @if (tournament().description) {
         <div class="card">
-          <h3 class="font-bold text-sm mb-2">{{ 'TOURNAMENT_DETAIL.ABOUT' | translate }}</h3>
+          <h3 class="font-semibold text-sm mb-2">{{ 'TOURNAMENT_DETAIL.ABOUT' | translate }}</h3>
           <p class="text-sm text-gray-600 whitespace-pre-line">{{ tournament().description }}</p>
         </div>
       }
@@ -201,6 +201,10 @@ export class TournamentOverviewComponent {
     const t = this.tournament();
     if (t.status !== 'completed') return null;
 
+    if (t.type === 'double_elim') {
+      const champ = deChampion(this.matches());
+      return champ ? this.teamPodium(champ.id) : null;
+    }
     const final = this.matches().find((m) => m.round === 'Final' && m.status === 'completed');
     if (final) {
       const w = matchWinner(final);
@@ -232,7 +236,7 @@ export class TournamentOverviewComponent {
       const order: GroupKey[] = leader === 'B' ? ['B', 'A'] : ['A', 'B'];
       return order.map((k) => this.groupPodium(k, totals[k]));
     }
-    if (type === 'knockout') return [];
+    if (type === 'knockout' || type === 'double_elim') return [];
 
     if (type === 'group_knockout') {
       return this.rows()

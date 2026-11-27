@@ -45,7 +45,7 @@ interface Node {
 
         @for (h of layout().headers; track h.label) {
           <div
-            class="absolute text-[11px] font-extrabold uppercase tracking-wide text-gray-500 text-center"
+            class="absolute text-[11px] font-semibold text-gray-500 text-center"
             [style.left.px]="h.x"
             [style.top.px]="0"
             [style.width.px]="BOX_W"
@@ -69,7 +69,7 @@ interface Node {
 
         @if (thirdPlace(); as tp) {
           <div class="absolute" [style.left.px]="layout().thirdX" [style.top.px]="layout().thirdY - 18">
-            <div class="text-[10px] italic font-semibold text-gray-400 mb-1">{{ 'FINAL_BRACKET.BRONZE_MATCH' | translate }}</div>
+            <div class="text-[11px] font-semibold text-gray-400 mb-1">{{ 'FINAL_BRACKET.BRONZE_MATCH' | translate }}</div>
             <div class="rounded-lg border border-gray-200 bg-white shadow-sm overflow-hidden" [style.width.px]="BOX_W">
               <ng-container [ngTemplateOutlet]="slot" [ngTemplateOutletContext]="{ m: tp, side: 'home' }" />
               <div class="border-t border-gray-100"></div>
@@ -85,7 +85,7 @@ interface Node {
         class="flex items-center gap-1.5 px-2"
         [style.height.px]="SLOT_H"
         [class.bg-primary-50]="side === 'home'"
-        [class.font-bold]="winner(m) === side"
+        [class.font-semibold]="winner(m) === side"
       >
         <span class="w-3.5 h-3.5 rounded-sm bg-white/80 overflow-hidden shrink-0">
           @if (logo(m, side)) {
@@ -94,7 +94,7 @@ interface Node {
         </span>
         <span class="flex-1 truncate text-[11px]" [class.text-gray-400]="!teamId(m, side)">{{ label(m, side) }}</span>
         @if (played(m)) {
-          <span class="text-[11px] font-bold text-right shrink-0 tabular-nums">{{ slotScore(m, side) }}</span>
+          <span class="text-[11px] font-semibold text-right shrink-0 tabular-nums">{{ slotScore(m, side) }}</span>
         }
       </div>
     </ng-template>

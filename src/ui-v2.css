@@ -1,0 +1,437 @@
+/* Hallmark · shape: app screen · genre: atmospheric · theme: Refract (by request) · refract: water/pool · redesign: full
+ * nav: kept (app header) + a pill tab strip · signature: the tournament in figures on clear panels in the sun, the left-to-play figure in the pool blue, beside a still frame of light through water · states: loading (spinner kept), full; empty/error owned by each tab
+ * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V (the other screens take the system through the remap, not new compositions), listed for the next screens */
+/* Hallmark · answered F-face · Funnel Display and Funnel Sans ship no Vietnamese glyphs and every string in this app is Vietnamese, so both roles are set in Be Vietnam Pro (a grotesk drawn for Vietnamese) at the theme's light display weight */
+/* Hallmark · answered F-dark · dark mode is a second theme by the user's choice: Console (graphite) under data-mode="dark"; Host Grotesk and Atkinson Hyperlegible Mono ship no Vietnamese, so Be Vietnam Pro and JetBrains Mono stand in */
+/* Hallmark · answered F-motion · the water is one still frame: on an app screen motion is state, never decoration */
+
+/*
+ * UI v2 — the redesign behind the account-menu switch (UiVersionService sets
+ * html[data-theme-ui="v2"]). Everything here is scoped to that attribute: the theme tokens, the
+ * v2-only .v2-* classes (tournament detail), and a system-wide remap of the shared utilities and
+ * component classes so every v1 screen takes the theme too (like the dark-mode remap). The dark
+ * variant keys off html[data-mode="dark"], which ThemeService sets beside the .dark class.
+ * Theme: Hallmark "Refract" — sunlit white plaster, deep pool-blue ink, a light display weight,
+ * clear surfaces whose shadows carry the water's tint, pills for controls, one water signal.
+ * (Earlier v2 themes: Sport, Overprint, Dose, Broadside — swapped at the user's request.)
+ */
+
+html[data-theme-ui="v2"] {
+  --v2-space-2xs: 4px; --v2-space-xs: 8px; --v2-space-sm: 12px; --v2-space-md: 16px; --v2-space-lg: 24px; --v2-space-xl: 40px;
+  --v2-text-xs: 0.75rem; --v2-text-sm: 0.875rem; --v2-text-md: 1rem; --v2-text-lg: 1.2rem; --v2-text-xl: 1.44rem; --v2-text-2xl: 1.728rem;
+  --v2-text-title: clamp(1.9rem, 1.2rem + 2.8vw, 3.4rem);
+  --v2-text-figure: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  --v2-dur-micro: 120ms; --v2-dur-short: 220ms; --v2-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --v2-container: 1440px; --v2-gutter: 16px;
+
+  /* pool: sunlit plaster */
+  --v2-paper: oklch(98.2% 0.006 95); --v2-paper-2: oklch(96.4% 0.006 95); --v2-paper-3: oklch(93.6% 0.008 95);
+  --v2-ink: oklch(23% 0.035 245); --v2-ink-2: oklch(36% 0.035 245); --v2-muted: oklch(50% 0.025 240);
+  --v2-rule: oklch(89.5% 0.008 230);
+  --v2-accent: oklch(50% 0.12 234); --v2-accent-hi: oklch(44% 0.12 236); --v2-accent-ink: oklch(99% 0.003 95);
+  --v2-accent-soft: oklch(94% 0.025 220);
+  --v2-signal: oklch(50% 0.12 234);
+  --v2-focus: oklch(56% 0.14 234);
+  --v2-shade: oklch(86% 0.05 212);
+  --v2-clear: oklch(99.7% 0.004 95 / 0.82);
+  --v2-highlight: oklch(100% 0 0 / 0.28); --v2-highlight-2: oklch(100% 0 0 / 0.2);
+  --v2-edge-light: inset 0 1px 0 oklch(100% 0 0 / 0.9), inset 0 0 0 1px oklch(100% 0 0 / 0.55);
+  --v2-shadow-card: 18px 28px 48px -26px oklch(52% 0.09 220 / 0.38), 2px 3px 6px -2px oklch(40% 0.05 230 / 0.12);
+  --v2-shadow-cast: 28px 40px 70px -30px oklch(60% 0.11 212 / 0.45);
+  /* deep pool, for the banners that used the app's green gradient */
+  --v2-band: oklch(34% 0.08 238); --v2-band-ink: oklch(99% 0.003 95);
+
+  --v2-font-display: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --v2-font-body: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --v2-radius: 22px; --v2-radius-inner: 12px; --v2-radius-pill: 999px; --v2-rule-hair: 1px; --v2-rule-bar: 2px;
+  --v2-tracking-display: -0.032em; --v2-display-weight: 300;
+
+  overflow-x: clip;
+}
+html[data-theme-ui="v2"] body { overflow-x: clip; }
+
+/* Dark: Hallmark "Console" (graphite colourway), chosen by the user for v2's dark mode — an
+   instrument kept by careful people: a graphite ground in three lightness steps, hairline
+   panels cut from one surface (10px, 6px on controls), no shadow or glow; amber for a person and
+   the one primary control, cool blue for what an instrument measured. Host Grotesk and
+   Atkinson Hyperlegible Mono ship no Vietnamese, so Be Vietnam Pro reads and JetBrains Mono
+   (slashed zero, tabular) sets what was measured. */
+html[data-theme-ui="v2"][data-mode="dark"] {
+  --v2-paper: oklch(17% 0.008 250); --v2-paper-2: oklch(21% 0.009 250); --v2-paper-3: oklch(13.5% 0.007 250);
+  --v2-ink: oklch(95% 0.005 250); --v2-ink-2: oklch(83% 0.008 250); --v2-muted: oklch(71% 0.01 250);
+  --v2-rule: oklch(31% 0.01 250);
+  --v2-line: oklch(42% 0.012 250);
+  --v2-accent: oklch(82% 0.15 80); --v2-accent-hi: oklch(86% 0.13 82); --v2-accent-ink: oklch(18% 0.04 75);
+  --v2-accent-soft: oklch(29% 0.05 80);
+  --v2-signal: oklch(82% 0.15 80);
+  --v2-cool: oklch(77% 0.12 245); --v2-cool-soft: oklch(29% 0.05 245);
+  --v2-focus: oklch(82% 0.15 80);
+  --v2-shade: oklch(21% 0.009 250);
+  --v2-clear: oklch(21% 0.009 250);
+  --v2-highlight: transparent; --v2-highlight-2: oklch(18% 0.04 75 / 0.15);
+  --v2-edge-light: inset 0 0 0 1px oklch(31% 0.01 250);
+  --v2-shadow-card: 0 0 0 transparent;
+  --v2-shadow-cast: 0 0 0 transparent;
+  --v2-band: oklch(13.5% 0.007 250); --v2-band-ink: oklch(95% 0.005 250);
+
+  --v2-font-display: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --v2-font-body: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --v2-font-measured: "JetBrains Mono", ui-monospace, monospace;
+  --v2-radius: 10px; --v2-radius-inner: 6px; --v2-radius-pill: 6px;
+  --v2-tracking-display: -0.03em; --v2-display-weight: 500;
+}
+/* An instrument draws no light: the head sits on the plain graphite */
+html[data-theme-ui="v2"][data-mode="dark"] .v2-light { display: none; }
+/* heads calm at 500, never heavier */
+html[data-theme-ui="v2"][data-mode="dark"] :is(h1, h2, .v2-title) { font-weight: 500; line-height: 1.04; }
+/* the figures are readings: the measured face, tabular; the one left to play in the instrument blue */
+html[data-theme-ui="v2"][data-mode="dark"] .v2-figure-value { font-family: var(--v2-font-measured); font-weight: 500; letter-spacing: 0; }
+html[data-theme-ui="v2"][data-mode="dark"] .v2-figure--volt .v2-figure-value { color: var(--v2-cool); }
+/* panels sit together as one surface with hairline seams */
+html[data-theme-ui="v2"][data-mode="dark"] .v2-figures { gap: 0; border: 1px solid var(--v2-rule); border-radius: var(--v2-radius); overflow: clip; }
+html[data-theme-ui="v2"][data-mode="dark"] .v2-figure { border-radius: 0; box-shadow: none; }
+html[data-theme-ui="v2"][data-mode="dark"] .v2-figure + .v2-figure { border-left: 1px solid var(--v2-rule); }
+/* inputs sit on the deepest step inside a hairline */
+html[data-theme-ui="v2"][data-mode="dark"] .input-field { background-color: var(--v2-paper-3); border-color: var(--v2-rule); color: var(--v2-ink); }
+
+@media (min-width: 40rem) { html[data-theme-ui="v2"] { --v2-gutter: 24px; } }
+
+/* =====================================================================================
+ * Tournament detail (the v2 page itself)
+ * ===================================================================================== */
+.v2-page {
+  background: var(--v2-paper);
+  color: var(--v2-ink);
+  font-family: var(--v2-font-body);
+  min-height: 100%;
+}
+.v2-container {
+  width: 100%;
+  max-width: var(--v2-container);
+  margin-inline: auto;
+  padding-inline: var(--v2-gutter);
+}
+.v2-page :focus-visible { outline: 2px solid var(--v2-focus); outline-offset: 2px; transition: none; }
+
+/* ---- the head: plaster, the name on plain paper, the light on the far side ----------- */
+.v2-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--v2-paper);
+  color: var(--v2-ink);
+}
+.v2-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  background: var(--v2-shade);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 34%, var(--v2-ink) 68%);
+  mask-image: linear-gradient(to right, transparent 34%, var(--v2-ink) 68%);
+}
+
+.v2-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--v2-space-xs);
+  padding-block: var(--v2-space-sm);
+}
+.v2-icon-btn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--v2-radius-pill);
+  background: var(--v2-clear);
+  color: var(--v2-ink);
+  box-shadow: var(--v2-edge-light), var(--v2-shadow-card);
+  transition: transform var(--v2-dur-short) var(--v2-ease-out), box-shadow var(--v2-dur-short) var(--v2-ease-out);
+}
+.v2-icon-btn:hover { transform: translateY(-2px); }
+/* the shared overflow-menu trigger sits inside one */
+.v2-icon-btn .text-gray-400 { color: inherit; }
+.v2-icon-btn .hover\:bg-gray-100:hover { background-color: transparent; }
+
+.v2-head {
+  display: grid;
+  gap: var(--v2-space-lg);
+  padding-block: var(--v2-space-xl) var(--v2-space-xl);
+}
+@media (min-width: 48rem) {
+  .v2-head--photo { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); align-items: center; }
+  .v2-head--photo .v2-photo-frame { order: 2; }
+}
+.v2-head-text { min-width: 0; }
+
+/* the cover photo: bright, inside the container at the card radius, lying in the sun */
+.v2-photo-frame {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--v2-radius);
+  box-shadow: var(--v2-shadow-cast);
+  background: var(--v2-shade);
+}
+.v2-photo-frame > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 16rem;
+  object-fit: cover;
+  filter: contrast(1.03) brightness(1.04);
+}
+
+.v2-title {
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-weight: 400;
+  font-size: var(--v2-text-title);
+  letter-spacing: var(--v2-tracking-display);
+  line-height: 1.04;
+  overflow-wrap: break-word;
+  min-width: 0;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.v2-facts {
+  margin: var(--v2-space-lg) 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--v2-space-md) var(--v2-space-lg);
+  max-width: 44rem;
+}
+@media (min-width: 48rem) { .v2-facts { grid-template-columns: repeat(4, minmax(0, max-content)); column-gap: var(--v2-space-xl); } }
+.v2-facts dt { font-size: var(--v2-text-xs); font-weight: 500; color: var(--v2-muted); }
+.v2-facts dd { margin: var(--v2-space-2xs) 0 0; font-size: var(--v2-text-sm); font-weight: 500; color: var(--v2-ink-2); }
+
+/* ---- the tournament in figures: clear panels in the sun (the signature) ------------- */
+.v2-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--v2-space-sm);
+  margin-top: var(--v2-space-md);
+}
+.v2-figure {
+  min-width: 0;
+  padding: var(--v2-space-md);
+  border-radius: var(--v2-radius);
+  background: var(--v2-clear);
+  box-shadow: var(--v2-edge-light), var(--v2-shadow-card);
+}
+@media (min-width: 40rem) { .v2-figure { padding: var(--v2-space-lg); } }
+.v2-figure-value {
+  font-family: var(--v2-font-display);
+  font-weight: var(--v2-display-weight);
+  font-size: var(--v2-text-figure);
+  letter-spacing: var(--v2-tracking-display);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+/* the one figure that matters: what is left to play, in the water's blue */
+.v2-figure--volt .v2-figure-value { color: var(--v2-signal); }
+.v2-figure-of { font-size: 0.5em; color: var(--v2-muted); }
+.v2-figure-label { margin-top: var(--v2-space-xs); font-size: var(--v2-text-xs); font-weight: 500; color: var(--v2-muted); }
+
+.v2-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--v2-space-md);
+}
+
+/* ---- controls: pills ------------------------------------------------------------------ */
+.v2-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v2-space-xs);
+  min-height: 48px;
+  padding: 0 var(--v2-space-lg);
+  border: 0;
+  border-radius: var(--v2-radius-pill);
+  font-family: var(--v2-font-body);
+  font-weight: 500;
+  font-size: var(--v2-text-md);
+  line-height: 1;
+  transition: background-color var(--v2-dur-short) var(--v2-ease-out), transform var(--v2-dur-micro) var(--v2-ease-out);
+}
+.v2-btn--primary {
+  background: var(--v2-accent);
+  color: var(--v2-accent-ink);
+  box-shadow: inset 0 1px 0 var(--v2-highlight), var(--v2-shadow-card);
+}
+.v2-btn--primary:hover { background: var(--v2-accent-hi); }
+.v2-btn:active { transform: scale(0.98); }
+.v2-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ---- the tab strip: pills, the open one in the soft water --------------------------- */
+.sticky-tabs.v2-tabs { --scroll-cover: var(--v2-paper); }
+.v2-tabs {
+  display: flex;
+  overflow-x: auto;
+  background: var(--v2-paper);
+  border-bottom: var(--v2-rule-hair) solid var(--v2-rule);
+}
+.v2-tabs .v2-container { gap: var(--v2-space-2xs); padding-block: var(--v2-space-xs); }
+.v2-tab {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding-inline: var(--v2-space-md);
+  border: 0;
+  border-radius: var(--v2-radius-pill);
+  background: transparent;
+  color: var(--v2-muted);
+  font-family: var(--v2-font-body);
+  font-size: var(--v2-text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--v2-dur-micro) var(--v2-ease-out), background-color var(--v2-dur-micro) var(--v2-ease-out);
+}
+.v2-tab:hover { color: var(--v2-ink); }
+.v2-tab[aria-selected="true"] { color: var(--v2-ink); background: var(--v2-accent-soft); }
+
+/* ---- below the tabs ----------------------------------------------------------------- */
+.v2-panel { padding-block: var(--v2-space-md) var(--v2-space-lg); }
+.v2-switch-back {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--v2-space-sm) var(--v2-space-lg);
+}
+.v2-link {
+  border: 0;
+  background: transparent;
+  color: var(--v2-muted);
+  font-size: var(--v2-text-xs);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color var(--v2-dur-micro) var(--v2-ease-out);
+}
+.v2-link:hover { color: var(--v2-signal); }
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-page *, .v2-page *::before, .v2-page *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* =====================================================================================
+ * System-wide v2 — every other screen (home, tournament list, result entry, rankings,
+ * profile, polls, the app shell) still renders its v1 component, so the theme reaches them
+ * the way dark mode does: by remapping the shared utilities and component classes onto the
+ * Refract tokens. Same specificity as the html.dark remap and loaded after it, so it wins in
+ * both modes; every value is a token, so the night pool follows data-mode. The app's own radii
+ * stay (Refract is rounded too); cards become clear panels in the sun. Canvas-drawn share
+ * images are not CSS and keep their own palette.
+ * ===================================================================================== */
+
+html[data-theme-ui="v2"] body {
+  background-color: var(--v2-paper);
+  color: var(--v2-ink);
+  font-family: var(--v2-font-body);
+}
+html[data-theme-ui="v2"] ::selection { background: var(--v2-accent-soft); color: var(--v2-ink); }
+
+/* type: one light grotesk, calm heads, hierarchy from size not weight */
+html[data-theme-ui="v2"] :is(h1, h2) {
+  font-family: var(--v2-font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+html[data-theme-ui="v2"] .font-black { font-weight: 500; letter-spacing: -0.02em; }
+html[data-theme-ui="v2"] .font-extrabold { font-weight: 600; }
+html[data-theme-ui="v2"] .font-bold { font-weight: 600; }
+html[data-theme-ui="v2"] .uppercase { letter-spacing: 0; }
+
+/* surfaces */
+html[data-theme-ui="v2"] :is(.bg-white, .bg-white\/95, .bg-white\/80) { background-color: var(--v2-clear); }
+html[data-theme-ui="v2"] .bg-gray-50 { background-color: var(--v2-paper-2); }
+html[data-theme-ui="v2"] :is(.bg-gray-100, .bg-surface-muted, .bg-gray-200) { background-color: var(--v2-paper-3); }
+html[data-theme-ui="v2"] .bg-gray-300 { background-color: var(--v2-rule); }
+html[data-theme-ui="v2"] :is(.hover\:bg-gray-50:hover, .hover\:bg-gray-100:hover, .active\:bg-gray-100:active, .active\:bg-gray-200:active) { background-color: var(--v2-accent-soft); }
+html[data-theme-ui="v2"] .backdrop-blur { backdrop-filter: none; }
+
+/* the app's green becomes the water: the pool blue for fills, the soft water for tints */
+html[data-theme-ui="v2"] :is(.bg-primary-500, .bg-primary-600) { background-color: var(--v2-accent); color: var(--v2-accent-ink); }
+html[data-theme-ui="v2"] :is(.bg-primary-500, .bg-primary-600) :is(.text-white, .text-primary-700) { color: inherit; }
+html[data-theme-ui="v2"] :is(.bg-primary-50, .bg-primary-100) { background-color: var(--v2-accent-soft); }
+html[data-theme-ui="v2"] .bg-primary-300 { background-color: var(--v2-shade); }
+html[data-theme-ui="v2"] :is(.text-primary-500, .text-primary-600, .text-primary-700, .text-primary-800) { color: var(--v2-signal); }
+html[data-theme-ui="v2"] :is(.border-primary-100, .border-primary-500) { border-color: var(--v2-accent); }
+/* green gradient banners (tournament cards without a cover, page heads) become deep pool */
+html[data-theme-ui="v2"] [class*="from-primary-"] { background-image: none; background-color: var(--v2-band); color: var(--v2-band-ink); }
+
+/* text roles */
+html[data-theme-ui="v2"] :is(.text-gray-300, .disabled\:text-gray-300:disabled) { color: var(--v2-rule); }
+html[data-theme-ui="v2"] :is(.text-gray-400, .text-gray-500) { color: var(--v2-muted); }
+html[data-theme-ui="v2"] :is(.text-gray-600, .text-gray-700) { color: var(--v2-ink-2); }
+html[data-theme-ui="v2"] :is(.text-gray-800, .text-gray-900, .text-surface-dark) { color: var(--v2-ink); }
+
+/* rules: horizontal hairlines */
+html[data-theme-ui="v2"] :is(.border-gray-50, .border-gray-100, .border-gray-200, .border-gray-300) { border-color: var(--v2-rule); }
+html[data-theme-ui="v2"] :is(.divide-gray-50, .divide-gray-100) > :not([hidden]) ~ :not([hidden]) { border-color: var(--v2-rule); }
+/* shadows fall from one sun and carry the water's tint, never grey */
+html[data-theme-ui="v2"] :is(.shadow-card, .shadow-sm, .shadow, .shadow-md, .shadow-lg, .shadow-xl) { box-shadow: var(--v2-edge-light), var(--v2-shadow-card); }
+html[data-theme-ui="v2"] .shadow-nav-top { box-shadow: none; }
+
+/* component classes (the @apply ones the utility remap cannot reach) */
+html[data-theme-ui="v2"] .card {
+  background-color: var(--v2-clear);
+  color: var(--v2-ink);
+  border-radius: var(--v2-radius);
+  box-shadow: var(--v2-edge-light), var(--v2-shadow-card);
+}
+html[data-theme-ui="v2"] .btn-primary {
+  background-color: var(--v2-accent);
+  color: var(--v2-accent-ink);
+  border-radius: var(--v2-radius-pill);
+  font-family: var(--v2-font-body);
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 var(--v2-highlight);
+}
+html[data-theme-ui="v2"] .btn-secondary {
+  background-color: var(--v2-clear);
+  color: var(--v2-ink);
+  border-radius: var(--v2-radius-pill);
+  font-family: var(--v2-font-body);
+  font-weight: 500;
+  box-shadow: var(--v2-edge-light), 0 0 0 1px var(--v2-rule);
+}
+html[data-theme-ui="v2"] .btn-create {
+  background-image: none;
+  background-color: var(--v2-accent);
+  color: var(--v2-accent-ink);
+  box-shadow: inset 0 1px 0 var(--v2-highlight), var(--v2-shadow-card);
+  font-weight: 500;
+}
+html[data-theme-ui="v2"] .btn-create-icon { background-color: var(--v2-highlight-2); }
+html[data-theme-ui="v2"] .input-field {
+  background-color: var(--v2-clear);
+  color: var(--v2-ink);
+  border: var(--v2-rule-hair) solid var(--v2-rule);
+  border-radius: var(--v2-radius-inner);
+}
+html[data-theme-ui="v2"] .input-field::placeholder { color: var(--v2-muted); }
+html[data-theme-ui="v2"] .input-field:focus { box-shadow: 0 0 0 2px var(--v2-focus); }
+html[data-theme-ui="v2"] .sticky-tabs { --scroll-cover: var(--v2-paper); }
+html[data-theme-ui="v2"] .hscroll-table { --scroll-cover: var(--v2-paper-2); }
+
+/* Angular Material dialogs: a clear panel */
+html[data-theme-ui="v2"] .mat-mdc-dialog-surface {
+  background-color: var(--v2-paper) !important;
+  color: var(--v2-ink);
+  border-radius: var(--v2-radius) !important;
+}
+html[data-theme-ui="v2"] .mat-mdc-dialog-surface :is(.mat-mdc-dialog-title, [mat-dialog-title]) { color: var(--v2-ink); }
+
+/* hover: panels lift 2px with their shadow lengthening; no green glow */
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme-ui="v2"] .btn-primary:not(:disabled):hover { background-color: var(--v2-accent-hi); filter: none; box-shadow: inset 0 1px 0 var(--v2-highlight), var(--v2-shadow-card); }
+  html[data-theme-ui="v2"] .btn-secondary:not(:disabled):hover { filter: none; }
+  html[data-theme-ui="v2"] :is(a.card, .card.cursor-pointer):hover { transform: translateY(-2px); filter: none; box-shadow: var(--v2-edge-light), var(--v2-shadow-cast); }
+  html[data-theme-ui="v2"] tbody tr:hover { background-color: var(--v2-accent-soft); }
+  html[data-theme-ui="v2"] .input-field:not(:disabled):not(:focus):hover { background-color: var(--v2-paper); }
+}

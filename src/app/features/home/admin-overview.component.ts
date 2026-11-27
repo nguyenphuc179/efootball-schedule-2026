@@ -31,30 +31,30 @@ import { toSignal } from "@angular/core/rxjs-interop";
         >
           <span class="material-icons text-[18px]">admin_panel_settings</span>
         </span>
-        <h2 class="text-lg font-black tracking-tight">{{ 'ADMIN_OVERVIEW.TITLE' | translate }}</h2>
+        <h2 class="text-lg font-semibold tracking-tight">{{ 'ADMIN_OVERVIEW.TITLE' | translate }}</h2>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         <div class="card text-center">
-          <div class="text-2xl font-extrabold text-primary-600">
+          <div class="text-2xl font-semibold text-primary-600">
             {{ tournaments().length }}
           </div>
           <div class="text-xs text-gray-500">{{ 'ADMIN_OVERVIEW.TOURNAMENTS' | translate }}</div>
         </div>
         <div class="card text-center">
-          <div class="text-2xl font-extrabold text-primary-600">
+          <div class="text-2xl font-semibold text-primary-600">
             {{ totalTeams() }}
           </div>
           <div class="text-xs text-gray-500">{{ 'ADMIN_OVERVIEW.TEAMS' | translate }}</div>
         </div>
         <div class="card text-center">
-          <div class="text-2xl font-extrabold text-primary-600">
+          <div class="text-2xl font-semibold text-primary-600">
             {{ matches().length }}
           </div>
           <div class="text-xs text-gray-500">{{ 'ADMIN_OVERVIEW.MATCHES' | translate }}</div>
         </div>
         <div class="card text-center">
-          <div class="text-2xl font-extrabold text-primary-600">
+          <div class="text-2xl font-semibold text-primary-600">
             {{ totalGoals() }}
           </div>
           <div class="text-xs text-gray-500">{{ 'ADMIN_OVERVIEW.GOALS_SCORED' | translate }}</div>
@@ -63,7 +63,7 @@ import { toSignal } from "@angular/core/rxjs-interop";
 
       <div class="grid md:grid-cols-2 gap-4">
         <div class="card">
-          <h3 class="font-bold text-sm mb-3">{{ 'ADMIN_OVERVIEW.MATCH_RESULTS' | translate }}</h3>
+          <h3 class="font-semibold text-sm mb-3">{{ 'ADMIN_OVERVIEW.MATCH_RESULTS' | translate }}</h3>
           <div class="h-56">
             <canvas
               baseChart
@@ -74,7 +74,7 @@ import { toSignal } from "@angular/core/rxjs-interop";
           </div>
         </div>
         <div class="card">
-          <h3 class="font-bold text-sm mb-3">
+          <h3 class="font-semibold text-sm mb-3">
             {{ 'ADMIN_OVERVIEW.GOALS_DISTRIBUTION' | translate }}
           </h3>
           <div class="h-56">

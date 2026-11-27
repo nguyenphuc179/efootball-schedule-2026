@@ -29,7 +29,7 @@ import { ActivityLogService } from '../../core/services/activity-log.service';
         <span class="material-icons text-gray-600">notifications</span>
         @if (unseenCount() > 0) {
           <span
-            class="absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-accent-red text-white text-[10px] font-bold flex items-center justify-center leading-none"
+            class="absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-accent-red text-white text-[10px] font-semibold flex items-center justify-center leading-none"
           >
             {{ unseenCount() >= 100 ? '99+' : unseenCount() }}
           </span>

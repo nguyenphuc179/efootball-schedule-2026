@@ -71,7 +71,7 @@ service cloud.firestore {
     }
 
     function validTournamentType(t) {
-      return t in ['round_robin', 'knockout', 'group_knockout', 'team_match'];
+      return t in ['round_robin', 'knockout', 'group_knockout', 'team_match', 'double_elim'];
     }
 
     // -------------------------------------------------------------------
@@ -275,6 +275,25 @@ service cloud.firestore {
         allow update: if false;
         allow delete: if isOwnUser(uid) && !isDisabled();
       }
+    }
+
+    // -------------------------------------------------------------------
+    // config/telegram — bot token + group chat id for posting result images
+    // (TelegramService). The browser sends to Telegram itself, so every member
+    // who may post needs to read the token: signed-in members only, never
+    // guests. Only admins can change it.
+    // -------------------------------------------------------------------
+    match /config/telegram {
+      allow read: if isSignedIn() && !isDisabled();
+      allow write: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------
+    // ccafKeywords/{uid} — an admin's own custom keyword highlights for the
+    // CCAF exam-practice page (/ccaf). Private: only that admin, only own doc.
+    // -------------------------------------------------------------------
+    match /ccafKeywords/{uid} {
+      allow read, write: if isAdmin() && currentUid() == uid;
     }
 
     // -------------------------------------------------------------------

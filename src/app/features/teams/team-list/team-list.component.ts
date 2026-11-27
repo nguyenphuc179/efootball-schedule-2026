@@ -57,7 +57,7 @@ import { Team, teamGroup } from '../../../models/team.model';
         @for (section of sections(); track section.key) {
         @if (section.key !== 'all') {
           <div class="flex items-center gap-2 mt-2">
-            <span class="inline-flex items-center rounded-full px-3 py-1 text-sm font-extrabold text-white" [style.background-color]="sectionColor(section.key)">
+            <span class="inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold text-white" [style.background-color]="sectionColor(section.key)">
               {{ sectionLabel(section.key) | translate }}
             </span>
             <span class="text-xs text-gray-400">{{ section.teams.length }}</span>
@@ -85,7 +85,7 @@ import { Team, teamGroup } from '../../../models/team.model';
                     (error)="markFailed(team.id)"
                   />
                 } @else {
-                  <span class="text-xs font-bold" [style.color]="avatar(team).fg">{{ avatar(team).initials }}</span>
+                  <span class="text-xs font-semibold" [style.color]="avatar(team).fg">{{ avatar(team).initials }}</span>
                 }
               </span>
 
@@ -93,7 +93,7 @@ import { Team, teamGroup } from '../../../models/team.model';
                 <div class="font-semibold text-sm truncate flex items-center gap-2">
                   {{ team.teamName }}
                   @if (tournamentType() === 'team_match' && teamGroup(team) && section.key === 'all') {
-                    <span class="badge !text-[11px] !px-2 text-white font-bold shrink-0" [style.background-color]="sectionColor(teamGroup(team)!)">{{ sectionLabel(teamGroup(team)!) | translate }}</span>
+                    <span class="badge !text-[11px] !px-2 text-white font-semibold shrink-0" [style.background-color]="sectionColor(teamGroup(team)!)">{{ sectionLabel(teamGroup(team)!) | translate }}</span>
                   }
                 </div>
                 <div class="text-xs text-gray-400 truncate">
@@ -102,7 +102,7 @@ import { Team, teamGroup } from '../../../models/team.model';
                 @if (tournamentType() === 'team_match' && team.allowedClubs?.length) {
                   <div class="flex flex-wrap gap-1 mt-1.5">
                     @for (c of team.allowedClubs; track c) {
-                      <span class="inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11px] font-bold bg-primary-50 text-primary-700">
+                      <span class="inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11px] font-semibold bg-primary-50 text-primary-700">
                         <span class="material-icons text-[11px]">shield</span>{{ c }}
                       </span>
                     }

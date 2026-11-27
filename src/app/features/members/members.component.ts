@@ -38,7 +38,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
         } @else {
           <button type="button" class="w-full flex items-center justify-between gap-3 text-left" (click)="toggle()">
             <span>
-              <span class="block font-bold text-sm">{{ 'MEMBERS.TITLE' | translate }}</span>
+              <span class="block font-semibold text-sm">{{ 'MEMBERS.TITLE' | translate }}</span>
               <span class="block text-xs text-gray-400">{{ 'MEMBERS.SUBTITLE' | translate: { count: members().length } }}</span>
             </span>
             <span class="material-icons text-gray-400 shrink-0">{{ expanded() ? 'expand_less' : 'expand_more' }}</span>
@@ -75,7 +75,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
                         (error)="markPhotoFailed(m.uid)"
                       />
                     } @else {
-                      <span class="text-xs font-bold" [style.color]="avatar(m).fg">{{ avatar(m).initials }}</span>
+                      <span class="text-xs font-semibold" [style.color]="avatar(m).fg">{{ avatar(m).initials }}</span>
                     }
                   </button>
                   <input #photoInput type="file" accept="image/*" hidden (change)="onPhotoSelected(m, $event)" />
@@ -109,7 +109,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
                         <span class="text-xs text-gray-400 font-normal">{{ 'MEMBERS.YOU' | translate }}</span>
                       }
                       @if (m.disabled) {
-                        <span class="text-[10px] uppercase tracking-wide bg-red-50 text-accent-red rounded px-1.5 py-0.5">{{ 'MEMBERS.DISABLED_BADGE' | translate }}</span>
+                        <span class="text-[10px] bg-red-50 text-accent-red rounded px-1.5 py-0.5">{{ 'MEMBERS.DISABLED_BADGE' | translate }}</span>
                       }
                       <button
                         class="text-[11px] font-semibold text-primary-600 shrink-0 min-h-0"
@@ -122,7 +122,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
                     <div class="text-xs text-gray-400 truncate">
                       {{ m.email || m.uid }}
                       @if (m.systemDisplayName && m.displayName) {
-                        <span class="italic"> · {{ 'MEMBERS.LOGIN_NAME' | translate: { name: m.displayName } }}</span>
+                        <span class="text-gray-400"> · {{ 'MEMBERS.LOGIN_NAME' | translate: { name: m.displayName } }}</span>
                       }
                     </div>
                   </div>

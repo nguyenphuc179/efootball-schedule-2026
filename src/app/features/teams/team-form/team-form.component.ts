@@ -44,7 +44,7 @@ export interface TeamFormDialogData {
         <button class="w-9 h-9 flex items-center justify-center" (click)="dialogRef.close()">
           <span class="material-icons">close</span>
         </button>
-        <h1 class="font-bold">{{ (data.team ? 'TEAM_FORM.EDIT_TITLE' : 'TEAM_FORM.ADD_TITLE') | translate }}</h1>
+        <h1 class="font-semibold">{{ (data.team ? 'TEAM_FORM.EDIT_TITLE' : 'TEAM_FORM.ADD_TITLE') | translate }}</h1>
         <button class="text-primary-600 font-semibold disabled:text-gray-300" [disabled]="form.invalid || isSaving()" (click)="save()">
           {{ (isSaving() ? 'COMMON.SAVING' : 'COMMON.SAVE') | translate }}
         </button>

@@ -20,7 +20,7 @@ import { timeAgoKey } from '../../../shared/utils/time-ago.util';
   template: `
     <div class="app-content-area px-4 pt-4 max-w-2xl mx-auto">
       <div class="flex items-center justify-between mb-4">
-        <h1 class="text-xl font-extrabold">{{ 'POLLS.TITLE' | translate }}</h1>
+        <h1 class="text-xl font-semibold">{{ 'POLLS.TITLE' | translate }}</h1>
         @if (auth.isAdmin()) {
           <a routerLink="/polls/create" class="btn-create">
             <span class="btn-create-icon"><span class="material-icons text-[20px]">add</span></span>

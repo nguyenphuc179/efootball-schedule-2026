@@ -25,12 +25,12 @@ import { AdminOverviewComponent } from './admin-overview.component';
     } @else if (!auth.isSignedIn()) {
       <div class="app-content-area min-h-[72vh] flex flex-col items-center justify-center text-center px-6 gap-5">
         <span
-          class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-400 to-primary-600 text-white flex items-center justify-center shadow-[0_10px_30px_-10px_rgba(15,168,99,0.7)]"
+          class="w-16 h-16 rounded-2xl bg-primary-50 text-primary-700 flex items-center justify-center"
         >
           <span class="material-icons text-[32px]">sports_soccer</span>
         </span>
         <div>
-          <h1 class="text-3xl font-black tracking-tight">{{ 'HOME.WELCOME_TITLE' | translate }}</h1>
+          <h1 class="text-3xl font-semibold tracking-tight">{{ 'HOME.WELCOME_TITLE' | translate }}</h1>
           <p class="text-sm text-gray-400 mt-2 max-w-xs mx-auto">{{ 'HOME.WELCOME_SUBTITLE' | translate }}</p>
         </div>
         <a routerLink="/login" class="btn-primary !py-3 !px-8 text-base">{{ 'USER_MENU.SIGN_IN' | translate }}</a>

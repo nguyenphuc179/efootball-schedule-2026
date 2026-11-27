@@ -12,6 +12,8 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../../core/services/auth.service';
 import { ThemePref, ThemeService } from '../../../core/services/theme.service';
+import { UiVersionService } from '../../../core/services/ui-version.service';
+import { UiVersion } from '../../../models/user.model';
 import { initialsAvatar } from '../../utils/avatar.util';
 import { APP_VERSION } from '../../../core/app-version';
 
@@ -70,7 +72,7 @@ import { APP_VERSION } from '../../../core/app-version';
                 (error)="photoFailed.set(true)"
               />
             } @else {
-              <span class="text-xs font-bold" [style.color]="avatar().fg">{{ avatar().initials }}</span>
+              <span class="text-xs font-semibold" [style.color]="avatar().fg">{{ avatar().initials }}</span>
             }
           </span>
           <span class="hidden sm:inline text-sm font-semibold text-surface-dark truncate max-w-[10rem]">
@@ -90,7 +92,7 @@ import { APP_VERSION } from '../../../core/app-version';
               <div class="font-semibold truncate">{{ auth.displayName() }}</div>
               <div class="text-xs text-gray-400 truncate">{{ auth.appUser()?.email }}</div>
               @if (auth.isAdmin()) {
-                <span class="inline-block mt-1 text-[10px] uppercase tracking-wide bg-primary-50 text-primary-700 rounded px-1.5 py-0.5">
+                <span class="inline-block mt-1 text-[10px] bg-primary-50 text-primary-700 rounded px-1.5 py-0.5">
                   {{ 'USER_MENU.ADMIN_BADGE' | translate }}
                 </span>
               }
@@ -98,6 +100,11 @@ import { APP_VERSION } from '../../../core/app-version';
             <a routerLink="/profile" class="flex items-center gap-2 px-3 py-2 hover:bg-gray-50" (click)="open.set(false)">
               <span class="material-icons text-[18px] text-gray-500">person</span> {{ 'USER_MENU.PROFILE' | translate }}
             </a>
+            @if (auth.isAdmin()) {
+              <a routerLink="/ccaf" class="flex items-center gap-2 px-3 py-2 hover:bg-gray-50" (click)="open.set(false)">
+                <span class="material-icons text-[18px] text-gray-500">school</span> Ôn thi CCAF
+              </a>
+            }
             <div class="px-3 py-2 border-t border-gray-100">
               <div class="flex items-center gap-1 rounded-lg bg-gray-100 p-1">
                 @for (o of themeOptions; track o.value) {
@@ -109,6 +116,21 @@ import { APP_VERSION } from '../../../core/app-version';
                     (click)="theme.set(o.value)"
                   >
                     <span class="material-icons text-[16px]">{{ o.icon }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+            <div class="px-3 py-2 border-t border-gray-100">
+              <div class="text-[11px] font-semibold text-gray-400 mb-1">{{ 'USER_MENU.UI_VERSION' | translate }}</div>
+              <div class="flex items-center gap-1 rounded-lg bg-gray-100 p-1">
+                @for (o of uiOptions; track o.value) {
+                  <button
+                    type="button"
+                    class="flex-1 py-1 rounded-md text-xs font-semibold"
+                    [class]="ui.version() === o.value ? 'bg-white shadow-sm text-primary-700' : 'text-gray-500'"
+                    (click)="ui.set(o.value)"
+                  >
+                    {{ o.label | translate }}
                   </button>
                 }
               </div>
@@ -132,7 +154,13 @@ import { APP_VERSION } from '../../../core/app-version';
 export class UserMenuComponent {
   auth = inject(AuthService);
   theme = inject(ThemeService);
+  ui = inject(UiVersionService);
   private router = inject(Router);
+
+  readonly uiOptions: { value: UiVersion; label: string }[] = [
+    { value: 'v1', label: 'USER_MENU.UI_OLD' },
+    { value: 'v2', label: 'USER_MENU.UI_NEW' },
+  ];
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   open = signal(false);

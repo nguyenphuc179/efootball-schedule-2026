@@ -24,7 +24,7 @@ import { friendlyAuthErrorKey } from '../../../core/utils/auth-error.util';
     <div class="min-h-dvh flex flex-col justify-center px-6 py-10 max-w-md mx-auto">
       <div class="text-center mb-8">
         <span class="material-icons text-primary-500 text-5xl">sports_soccer</span>
-        <h1 class="text-2xl font-extrabold mt-2">{{ 'LOGIN.TITLE' | translate }}</h1>
+        <h1 class="text-2xl font-semibold mt-2">{{ 'LOGIN.TITLE' | translate }}</h1>
         <p class="text-gray-500 text-sm mt-1">{{ 'LOGIN.SUBTITLE' | translate }}</p>
       </div>
 

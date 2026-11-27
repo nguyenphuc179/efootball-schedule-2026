@@ -49,8 +49,8 @@ export const routes: Routes = [
       {
         path: ':id',
         loadComponent: () =>
-          import('./features/tournament/tournament-detail/tournament-detail.component').then(
-            (m) => m.TournamentDetailComponent
+          import('./features/tournament/tournament-detail/tournament-detail-host.component').then(
+            (m) => m.TournamentDetailHostComponent
           ),
       },
       {
@@ -134,6 +134,18 @@ export const routes: Routes = [
     path: 'members',
     loadComponent: () => import('./features/members/members-page.component').then((m) => m.MembersPageComponent),
     canActivate: [authGuard, adminGuard],
+  },
+  {
+    path: 'telegram',
+    loadComponent: () =>
+      import('./features/telegram/telegram-settings.component').then((m) => m.TelegramSettingsComponent),
+    canActivate: [authGuard, adminGuard],
+  },
+  {
+    path: 'ccaf',
+    loadComponent: () => import('./features/ccaf/ccaf-quiz.component').then((m) => m.CcafQuizComponent),
+    canActivate: [authGuard, adminGuard],
+    title: 'Ôn thi CCAF',
   },
   { path: 't/:id', redirectTo: 'tournaments/:id' },
   { path: '**', redirectTo: '' },

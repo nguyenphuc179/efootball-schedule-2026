@@ -14,6 +14,7 @@ lineups/{tournamentId}__{email}
   └── approvals/{slot}             (sub-collection, admin review flag per slot)
 activityLogs/{logId}
 activityLogSeen/{uid}
+ccafKeywords/{uid}
 ```
 
 Top-level (not nested under `tournaments/{id}/...`) is used for `teams`, `matches` and
@@ -47,7 +48,7 @@ across tournaments.
 | startDate | Timestamp | |
 | endDate | Timestamp | |
 | status | `'upcoming' \| 'ongoing' \| 'completed'` | derived at create/update time from dates, editable by admin |
-| type | `'round_robin' \| 'knockout' \| 'group_knockout' \| 'team_match'` | `team_match` = Group A players vs Group B players, one match per pairing |
+| type | `'round_robin' \| 'knockout' \| 'group_knockout' \| 'team_match' \| 'double_elim'` | `team_match` = Group A players vs Group B players, one match per pairing; `double_elim` = winners/losers bracket (see `matches.round`) |
 | numberOfTeams | number | target team count, used by fixture generator |
 | createdBy | string (uid) | |
 | createdDate | Timestamp | |
@@ -76,7 +77,7 @@ across tournaments.
 |---|---|---|
 | id | string | |
 | tournamentId | string | FK |
-| round | string | e.g. `"Round 1"`, `"Quarter Final"`, `"Semi Final"`, `"Final"` |
+| round | string | e.g. `"Round 1"`, `"Quarter Final"`, `"Semi Final"`, `"Final"`. `double_elim` uses `"<bracket round> #<play order>"`: `WB1 #2`, `WBSF #11`, `WBF #16`, `LB3 #13`, `LBF #17`, `GF #18`, and `GFR #19` (the reset, created only once the losers-bracket player wins the GF) |
 | groupName | string \| null | set only for `group_knockout` group stage |
 | homeTeamId | string | FK |
 | awayTeamId | string | FK |
@@ -88,6 +89,7 @@ across tournaments.
 | status | `'scheduled' \| 'live' \| 'completed' \| 'postponed'` | |
 | penaltyHome, penaltyAway | number \| null | shootout score; only set on a level knockout match |
 | homeClub, awayClub | string \| null | `team_match` only: the football club each side played with; picked from that team's `allowedClubs` |
+| homeSource, awaySource | string \| null | `double_elim` only: where the slot's player comes from — `"W:<round>"` (winner of that match) or `"L:<round>"` (its loser); null when known at draw time. Kept after the slot fills, so a corrected result re-resolves the bracket |
 
 Public read; create/delete are admin-only. Update is admin-only for every field EXCEPT the result
 fields (`homeScore`, `awayScore`, `penaltyHome`, `penaltyAway`, `status`, `homeClub`, `awayClub`), which a team manager may
@@ -218,6 +220,22 @@ never writes to) the immutable `activityLogs` entries themselves.
 
 Private: only that uid — signed in and not disabled, no admin requirement — may read or write their
 own cursor/items.
+
+## `ccafKeywords/{uid}`
+
+One admin's own state for the CCAF exam-practice page (`/ccaf`): custom keyword highlights
+(replacing the built-in ranges in `features/ccaf/ccaf-questions.data.ts` for the questions they
+edited) and starred questions. `CcafKeywordService` writes each field as a merge that replaces
+that one field whole. `items` is an array, not a map, because Firestore merges maps key by key but
+replaces arrays: "reset to default" must really drop the entry.
+
+| Field | Type | Notes |
+|---|---|---|
+| items | array<{n: number, qk: number[], ak: number[]}> | `n` = question number; ranges flattened `[s1, e1, s2, e2, …]` (Firestore has no nested arrays). `qk` = offsets in the question text, `ak` = offsets in the correct option's text, end exclusive. A question with no entry uses the built-in keywords. (The first version stored a map keyed by question number; the reader accepts both.) |
+| favorites | number[] | starred question numbers |
+| updatedAt | number (epoch millis) | |
+
+Private: only that uid, and only while they are an admin.
 
 ## Indexing
 

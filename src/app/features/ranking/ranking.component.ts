@@ -32,11 +32,11 @@ interface PodiumSlot {
       <header class="mb-8 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <span
-            class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white flex items-center justify-center shadow-[0_6px_16px_-6px_rgba(15,168,99,0.7)]"
+            class="w-10 h-10 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center"
           >
             <span class="material-icons text-[22px]">leaderboard</span>
           </span>
-          <h1 class="text-3xl font-black tracking-tight">{{ 'NAV.RANKING' | translate }}</h1>
+          <h1 class="text-3xl font-semibold tracking-tight">{{ 'NAV.RANKING' | translate }}</h1>
         </div>
         <a routerLink="/head-to-head" class="btn-secondary !py-2 !px-3 text-sm flex items-center gap-1 no-underline shrink-0">
           <span class="material-icons text-[18px]">compare_arrows</span>{{ 'H2H.SHORT' | translate }}
@@ -59,7 +59,7 @@ interface PodiumSlot {
               class="w-[44%] sm:w-56 rounded-2xl overflow-hidden bg-surface-muted border relative cursor-pointer"
               [class]="
                 s.place === 1
-                  ? 'sm:w-64 sm:-translate-y-4 border-amber-400/50 ring-2 ring-amber-400/60 shadow-[0_0_44px_-10px_rgba(245,166,35,0.55)]'
+                  ? 'sm:w-64 sm:-translate-y-4 border-amber-400/50 ring-2 ring-amber-400/60'
                   : 'border-gray-100'
               "
               (click)="openDetail(s.p)"
@@ -78,7 +78,7 @@ interface PodiumSlot {
                 } @else {
                   <div class="w-full h-full flex items-center justify-center">
                     <span
-                      class="rounded-full flex items-center justify-center font-bold"
+                      class="rounded-full flex items-center justify-center font-semibold"
                       [class]="
                         s.place === 1
                           ? 'w-24 h-24 text-2xl'
@@ -92,13 +92,13 @@ interface PodiumSlot {
                 }
 
                 <span
-                  class="absolute top-2 left-2 flex items-center justify-center rounded-full font-black text-white bg-gradient-to-br ring-2 ring-white/80 shadow-[0_2px_10px_rgba(0,0,0,0.35)]"
+                  class="absolute top-2 left-2 flex items-center justify-center rounded-full font-semibold text-white bg-gradient-to-br ring-2 ring-white/80 shadow-[0_2px_10px_rgba(0,0,0,0.35)]"
                   [class]="medalClass(s.place)"
                   >{{ s.place }}</span
                 >
 
                 <span
-                  class="absolute bottom-2 right-2 bg-black/55 text-white text-[11px] font-bold rounded-full px-2 py-0.5"
+                  class="absolute bottom-2 right-2 bg-black/55 text-white text-[11px] font-semibold rounded-full px-2 py-0.5"
                 >
                   {{ s.p.points }} {{ 'STANDINGS.PTS_ABBR' | translate }}
                 </span>
@@ -118,11 +118,11 @@ interface PodiumSlot {
                 class="px-3 py-2.5 text-center text-white"
                 [class]="
                   s.place === 1
-                    ? 'bg-gradient-to-r from-amber-500 to-amber-600'
+                    ? 'bg-amber-500'
                     : 'bg-primary-600'
                 "
               >
-                <div class="font-extrabold uppercase text-sm truncate">
+                <div class="font-semibold text-sm truncate">
                   {{ s.p.manager }}
                 </div>
                 @if (auth.isAdmin() && s.p.email) {
@@ -146,11 +146,11 @@ interface PodiumSlot {
                 (click)="openDetail(p)"
               >
                 <span
-                  class="w-7 text-center text-sm font-extrabold text-gray-300 shrink-0"
+                  class="w-7 text-center text-sm font-semibold text-gray-300 shrink-0"
                   >{{ i + 4 }}</span
                 >
                 <span
-                  class="w-9 h-9 rounded-full overflow-hidden shrink-0 flex items-center justify-center text-xs font-bold"
+                  class="w-9 h-9 rounded-full overflow-hidden shrink-0 flex items-center justify-center text-xs font-semibold"
                   [style.background-color]="avatar(p).bg"
                   [style.color]="avatar(p).fg"
                 >
@@ -187,9 +187,9 @@ interface PodiumSlot {
                   </button>
                 }
                 <span class="text-right shrink-0 leading-none">
-                  <span class="font-black text-base">{{ p.points }}</span>
+                  <span class="font-semibold text-base">{{ p.points }}</span>
                   <span
-                    class="block text-[10px] text-gray-400 uppercase tracking-wide"
+                    class="block text-[10px] text-gray-400"
                     >{{ 'STANDINGS.PTS_ABBR' | translate }}</span
                   >
                 </span>

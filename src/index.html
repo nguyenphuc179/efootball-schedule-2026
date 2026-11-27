@@ -38,12 +38,16 @@
         var r = document.documentElement;
         if (dark) r.classList.add('dark');
         r.style.colorScheme = dark ? 'dark' : 'light';
+        r.setAttribute('data-mode', dark ? 'dark' : 'light');
+        if (localStorage.getItem('pitchpro-ui') === 'v2') r.setAttribute('data-theme-ui', 'v2');
       } catch (e) {}
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- UI v2 (Hallmark Refract light + Console dark; JetBrains Mono for Console readings, src/ui-v2.css; Be Vietnam Pro stands in for Funnel, which has no Vietnamese) -->
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
 </head>
 <body class="mat-typography">

@@ -1,6 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { Firestore, doc, runTransaction } from '@angular/fire/firestore';
 import { FinalStageService } from '../fixtures/final-stage.service';
+import { DoubleElimService } from '../fixtures/double-elim.service';
+import { isDoubleElimRound } from '../fixtures/double-elim.util';
 import { StandingsService } from '../standings/standings.service';
 import { ActivityLogService } from '../../core/services/activity-log.service';
 import { OfflineSyncService } from '../../core/services/offline-sync.service';
@@ -31,6 +33,7 @@ export class ResultConflictError extends Error {
 export class ResultService {
   private firestore = inject(Firestore);
   private finalStageService = inject(FinalStageService);
+  private doubleElimService = inject(DoubleElimService);
   private standingsService = inject(StandingsService);
   private activityLog = inject(ActivityLogService);
   private offlineSync = inject(OfflineSyncService);
@@ -78,7 +81,9 @@ export class ResultService {
     await this.standingsService.recalculate(match.tournamentId);
 
     // Knockout result → push winners/losers into the next round's placeholders.
-    if (!match.groupName) {
+    if (isDoubleElimRound(match.round)) {
+      await this.doubleElimService.sync(match.tournamentId).catch(() => undefined);
+    } else if (!match.groupName) {
       await this.finalStageService.syncFromResults(match.tournamentId).catch(() => undefined);
     }
 

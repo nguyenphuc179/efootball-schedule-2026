@@ -113,7 +113,7 @@ function roundNumber(m: Match): number {
               <div class="card !p-0 overflow-hidden">
                 <div class="flex items-center gap-1.5 px-3.5 py-2.5 border-b border-gray-100 bg-primary-50">
                   <span class="material-icons text-[15px] text-primary-600">groups</span>
-                  <h4 class="text-xs font-extrabold uppercase tracking-wide text-primary-700">{{ roster.name }}</h4>
+                  <h4 class="text-xs font-semibold text-primary-700">{{ roster.name }}</h4>
                 </div>
                 <div class="flex flex-col divide-y divide-gray-100">
                   @for (t of roster.teams; track t.id) {
@@ -122,7 +122,7 @@ function roundNumber(m: Match): number {
                         <img [src]="src" alt="" class="w-7 h-7 rounded-full object-cover shrink-0" referrerpolicy="no-referrer" />
                       } @else {
                         <span
-                          class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0"
+                          class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-semibold shrink-0"
                           [style.background-color]="avatarsByTeam()[t.id]?.bg"
                           [style.color]="avatarsByTeam()[t.id]?.fg"
                         >{{ avatarsByTeam()[t.id]?.initials }}</span>
@@ -144,17 +144,17 @@ function roundNumber(m: Match): number {
           @for (block of visibleGroupBlocks(); track block.name) {
             <div class="flex flex-col gap-2">
               <h3
-                class="text-sm font-extrabold uppercase tracking-wide text-gray-700"
+                class="text-sm font-semibold text-gray-700"
               >
                 {{ block.name }}
               </h3>
               <div class="flex items-center gap-2 flex-wrap">
                 <span
-                  class="hidden sm:inline text-xs font-bold uppercase tracking-wide text-gray-400 mr-1"
+                  class="hidden sm:inline text-xs font-semibold text-gray-400 mr-1"
                   >{{ 'GROUP_STAGE.ROUND_LABEL' | translate }}</span
                 >
                 <button
-                  class="w-9 h-9 min-h-0 shrink-0 rounded-full text-xs font-bold flex items-center justify-center"
+                  class="w-9 h-9 min-h-0 shrink-0 rounded-full text-xs font-semibold flex items-center justify-center"
                   [class]="
                     selectedRound(block.name) === 0
                       ? 'bg-primary-500 text-white'
@@ -166,7 +166,7 @@ function roundNumber(m: Match): number {
                 </button>
                 @for (r of block.rounds; track r) {
                   <button
-                    class="w-9 h-9 min-h-0 shrink-0 rounded-full text-xs font-bold flex items-center justify-center"
+                    class="w-9 h-9 min-h-0 shrink-0 rounded-full text-xs font-semibold flex items-center justify-center"
                     [class]="
                       selectedRound(block.name) === r
                         ? 'bg-primary-500 text-white'
@@ -200,13 +200,13 @@ function roundNumber(m: Match): number {
           @for (block of visibleRoundBlocks(); track block.round) {
             <div class="flex flex-col gap-2">
               <h3
-                class="text-sm font-extrabold uppercase tracking-wide text-gray-700"
+                class="text-sm font-semibold text-gray-700"
               >
                 {{ 'MATCH.ROUND_N' | translate: { n: block.round } }}
               </h3>
               <div class="flex items-center gap-2 flex-wrap">
                 <button
-                  class="px-3 py-1.5 min-h-0 rounded-full text-xs font-bold"
+                  class="px-3 py-1.5 min-h-0 rounded-full text-xs font-semibold"
                   [class]="
                     selectedGroup(block.round) === ''
                       ? 'bg-primary-500 text-white'
@@ -218,7 +218,7 @@ function roundNumber(m: Match): number {
                 </button>
                 @for (g of block.groups; track g) {
                   <button
-                    class="px-3 py-1.5 min-h-0 rounded-full text-xs font-bold"
+                    class="px-3 py-1.5 min-h-0 rounded-full text-xs font-semibold"
                     [class]="
                       selectedGroup(block.round) === g
                         ? 'bg-primary-500 text-white'

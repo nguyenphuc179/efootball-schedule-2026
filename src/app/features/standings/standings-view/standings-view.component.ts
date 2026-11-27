@@ -48,18 +48,18 @@ import { initialsAvatar } from '../../../shared/utils/avatar.util';
         @for (group of groups(); track group.name) {
           <div class="flex flex-col gap-2">
             @if (group.name) {
-              <h3 class="text-sm font-extrabold uppercase tracking-wide text-gray-700">{{ group.name }}</h3>
+              <h3 class="text-sm font-semibold text-gray-700">{{ group.name }}</h3>
             }
             <div class="hscroll-table card !p-0">
               <table class="w-full text-sm">
-                <thead class="text-gray-400 text-[11px] uppercase">
+                <thead class="text-gray-400 text-xs">
                   <tr class="border-b border-gray-100">
                     <th class="text-left py-2 pl-3 pr-1 w-9">#</th>
                     <th class="text-left py-2 px-1">{{ 'STANDINGS_VIEW.TEAM' | translate }}</th>
                     <th class="py-2 px-1 sm:px-2">{{ 'STANDINGS_VIEW.PLD' | translate }}</th>
                     <th class="py-2 px-1 sm:px-2 whitespace-nowrap">{{ 'STANDINGS_VIEW.W_D_L' | translate }}</th>
                     <th class="py-2 px-1 sm:px-2">+/-</th>
-                    <th class="py-2 pl-1 pr-3 sm:px-2 text-gray-500 font-bold">{{ 'STANDINGS.PTS_ABBR' | translate }}</th>
+                    <th class="py-2 pl-1 pr-3 sm:px-2 text-gray-500 font-semibold">{{ 'STANDINGS.PTS_ABBR' | translate }}</th>
                     <th class="hidden sm:table-cell py-2 px-3 text-left">{{ 'STANDINGS_VIEW.FORM' | translate }}</th>
                   </tr>
                 </thead>
@@ -68,7 +68,7 @@ import { initialsAvatar } from '../../../shared/utils/avatar.util';
                     <tr class="border-b border-gray-50 last:border-0">
                       <td class="py-2 pl-3 pr-1">
                         <span
-                          class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold"
+                          class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold"
                           [class]="group.qualifiers && row.position <= group.qualifiers ? 'bg-amber-100 text-amber-700' : 'text-gray-500'"
                         >{{ row.position }}</span>
                       </td>
@@ -78,7 +78,7 @@ import { initialsAvatar } from '../../../shared/utils/avatar.util';
                             <img [src]="src" [alt]="row.teamName" class="w-6 h-6 rounded-full object-cover shrink-0" width="24" height="24" />
                           } @else {
                             <span
-                              class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0"
+                              class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-semibold shrink-0"
                               [style.background-color]="avatar(row).bg"
                               [style.color]="avatar(row).fg"
                             >{{ avatar(row).initials }}</span>
@@ -99,12 +99,12 @@ import { initialsAvatar } from '../../../shared/utils/avatar.util';
                           <span class="hidden sm:inline">(</span>{{ row.goalDifference > 0 ? '+' : '' }}{{ row.goalDifference }}<span class="hidden sm:inline">)</span>
                         </span>
                       </td>
-                      <td class="py-2 pl-1 pr-3 sm:px-2 text-center font-extrabold">{{ row.points }}</td>
+                      <td class="py-2 pl-1 pr-3 sm:px-2 text-center font-semibold">{{ row.points }}</td>
                       <td class="hidden sm:table-cell py-2 px-3">
                         <div class="flex gap-1">
                           @for (f of row.form; track $index) {
                             <span
-                              class="w-5 h-5 rounded flex items-center justify-center text-[10px] font-bold"
+                              class="w-5 h-5 rounded flex items-center justify-center text-[10px] font-semibold"
                               [class]="formClass(f)"
                             >{{ formLabel(f) }}</span>
                           }

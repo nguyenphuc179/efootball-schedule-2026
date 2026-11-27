@@ -29,11 +29,11 @@ import { TranslatePipe, TranslateService } from "@ngx-translate/core";
         <div>
           <div class="flex items-center gap-2.5">
             <span
-              class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 text-white flex items-center justify-center shadow-[0_6px_16px_-6px_rgba(245,166,35,0.7)]"
+              class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center"
             >
               <span class="material-icons text-[22px]">emoji_events</span>
             </span>
-            <h1 class="text-3xl font-black tracking-tight">{{ 'NAV.FAME_FULL' | translate }}</h1>
+            <h1 class="text-3xl font-semibold tracking-tight">{{ 'NAV.FAME_FULL' | translate }}</h1>
           </div>
         </div>
         @if (auth.isAdmin()) {
@@ -65,16 +65,15 @@ import { TranslatePipe, TranslateService } from "@ngx-translate/core";
       } @else if (tab() === 'team') {
         @if (featured(); as f) {
           <div class="relative -mx-4 px-4 mb-10 py-6 flex flex-col items-center text-center overflow-hidden">
-            <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(245,166,35,0.22),transparent_60%)]"></div>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-amber-500 mb-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 mb-4">
               <span class="material-icons text-[16px]">emoji_events</span>
               {{ 'HALL_OF_FAME.REIGNING_CHAMPION' | translate }}
             </span>
 
-            <div class="relative w-full max-w-3xl rounded-[1.75rem] p-[3px] bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 shadow-[0_0_50px_-10px_rgba(245,166,35,0.55)]">
+            <div class="relative w-full max-w-3xl rounded-[1.75rem] p-[3px] bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600">
               <div class="relative w-full rounded-[1.6rem] overflow-hidden bg-surface-muted">
                 <img [src]="f.imageUrl" [alt]="f.playerName" class="block w-full h-auto" referrerpolicy="no-referrer" />
-                <span class="absolute top-3 left-4 text-3xl font-black text-white/90 drop-shadow">#1</span>
+                <span class="absolute top-3 left-4 text-3xl font-semibold text-white/90 drop-shadow">#1</span>
                 @if (auth.isAdmin()) {
                   <div class="absolute top-2 right-2 flex gap-1">
                     <button class="w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center" (click)="openForm(f)">
@@ -88,9 +87,9 @@ import { TranslatePipe, TranslateService } from "@ngx-translate/core";
               </div>
             </div>
 
-            <div class="mt-5 text-2xl sm:text-3xl font-black uppercase tracking-tight">{{ f.playerName }}</div>
+            <div class="mt-5 text-2xl sm:text-3xl font-semibold tracking-tight">{{ f.playerName }}</div>
             <div class="mt-2 flex flex-wrap items-center justify-center gap-2 text-sm">
-              <span class="inline-flex items-center rounded-full bg-amber-50 text-amber-700 font-bold px-2.5 py-0.5">{{ 'HALL_OF_FAME.SEASON' | translate: { season: f.season } }}</span>
+              <span class="inline-flex items-center rounded-full bg-amber-50 text-amber-700 font-semibold px-2.5 py-0.5">{{ 'HALL_OF_FAME.SEASON' | translate: { season: f.season } }}</span>
             </div>
             @if (f.members?.length) {
               <div class="mt-3 flex flex-wrap items-center justify-center gap-1.5 max-w-2xl">
@@ -118,9 +117,9 @@ import { TranslatePipe, TranslateService } from "@ngx-translate/core";
                   </div>
                 }
               </div>
-              <div class="mt-2.5 font-extrabold text-base uppercase leading-tight">{{ c.playerName }}</div>
+              <div class="mt-2.5 font-semibold text-base leading-tight">{{ c.playerName }}</div>
               <div class="mt-1.5 flex justify-center">
-                <span class="inline-flex items-center rounded-full bg-amber-50 text-amber-700 font-bold text-[11px] px-2 py-0.5">{{ 'HALL_OF_FAME.SEASON' | translate: { season: c.season } }}</span>
+                <span class="inline-flex items-center rounded-full bg-amber-50 text-amber-700 font-semibold text-[11px] px-2 py-0.5">{{ 'HALL_OF_FAME.SEASON' | translate: { season: c.season } }}</span>
               </div>
               @if (c.members?.length) {
                 <div class="mt-1.5 text-xs text-gray-400">{{ c.members!.join(' · ') }}</div>
@@ -133,20 +132,15 @@ import { TranslatePipe, TranslateService } from "@ngx-translate/core";
           <div
             class="relative -mx-4 px-4 mb-12 py-8 flex flex-col items-center text-center overflow-hidden"
           >
-            <!-- radial glow behind the featured champion -->
-            <div
-              class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(245,166,35,0.22),transparent_60%)]"
-            ></div>
-
             <span
-              class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-amber-500 mb-4"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 mb-4"
             >
               <span class="material-icons text-[16px]">emoji_events</span>
               {{ 'HALL_OF_FAME.REIGNING_CHAMPION' | translate }}
             </span>
 
             <div
-              class="relative rounded-[1.75rem] p-[3px] bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 shadow-[0_0_50px_-10px_rgba(245,166,35,0.55)]"
+              class="relative rounded-[1.75rem] p-[3px] bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600"
             >
               <div
                 class="relative w-72 sm:w-80 max-w-full aspect-square rounded-[1.6rem] overflow-hidden bg-surface-muted"
@@ -158,7 +152,7 @@ import { TranslatePipe, TranslateService } from "@ngx-translate/core";
                   referrerpolicy="no-referrer"
                 />
                 <span
-                  class="absolute top-3 left-3 text-3xl font-black text-white/90 drop-shadow"
+                  class="absolute top-3 left-3 text-3xl font-semibold text-white/90 drop-shadow"
                   >#1</span
                 >
                 @if (auth.isAdmin()) {
@@ -183,7 +177,7 @@ import { TranslatePipe, TranslateService } from "@ngx-translate/core";
             </div>
 
             <div
-              class="mt-5 text-2xl sm:text-3xl font-black uppercase tracking-tight"
+              class="mt-5 text-2xl sm:text-3xl font-semibold tracking-tight"
             >
               {{ f.playerName }}
             </div>
@@ -194,11 +188,11 @@ import { TranslatePipe, TranslateService } from "@ngx-translate/core";
               class="mt-2 flex flex-wrap items-center justify-center gap-2 text-sm"
             >
               <span
-                class="inline-flex items-center rounded-full bg-amber-50 text-amber-700 font-bold px-2.5 py-0.5"
+                class="inline-flex items-center rounded-full bg-amber-50 text-amber-700 font-semibold px-2.5 py-0.5"
                 >{{ 'HALL_OF_FAME.SEASON' | translate: { season: f.season } }}</span
               >
               <span
-                class="inline-flex items-center rounded-full bg-primary-50 text-primary-700 font-bold px-2.5 py-0.5"
+                class="inline-flex items-center rounded-full bg-primary-50 text-primary-700 font-semibold px-2.5 py-0.5"
                 >{{ 'HALL_OF_FAME.CLUB' | translate: { club: f.club } }}</span
               >
             </div>
@@ -237,7 +231,7 @@ import { TranslatePipe, TranslateService } from "@ngx-translate/core";
                 }
               </div>
               <div
-                class="mt-2.5 font-extrabold text-sm uppercase leading-tight"
+                class="mt-2.5 font-semibold text-sm leading-tight"
               >
                 {{ c.playerName }}
               </div>
@@ -246,12 +240,12 @@ import { TranslatePipe, TranslateService } from "@ngx-translate/core";
               }
               <div class="mt-1.5 flex flex-col items-center gap-1">
                 <span
-                  class="inline-flex items-center rounded-full bg-amber-50 text-amber-700 font-bold text-[11px] px-2 py-0.5"
+                  class="inline-flex items-center rounded-full bg-amber-50 text-amber-700 font-semibold text-[11px] px-2 py-0.5"
                 >
                   {{ 'HALL_OF_FAME.SEASON' | translate: { season: c.season } }}
                 </span>
                 <span
-                  class="inline-flex items-center rounded-full bg-primary-50 text-primary-700 font-bold text-[11px] px-2 py-0.5"
+                  class="inline-flex items-center rounded-full bg-primary-50 text-primary-700 font-semibold text-[11px] px-2 py-0.5"
                 >
                   {{ 'HALL_OF_FAME.CLUB' | translate: { club: c.club } }}
                 </span>

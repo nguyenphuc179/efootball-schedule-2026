@@ -54,10 +54,10 @@ const SECTIONS: GuideSection[] = [
     <div class="app-content-area scroll-smooth">
       <!-- Hero -->
       <div
-        class="px-4 pt-8 pb-6 flex flex-col items-center text-center gap-2 bg-gradient-to-b from-primary-50 to-transparent"
+        class="px-4 pt-8 pb-6 flex flex-col items-center text-center gap-2"
       >
         <img src="assets/images/logo-mark.png" alt="" class="w-14 h-14" />
-        <h1 class="text-2xl font-extrabold">Hướng dẫn sử dụng Pession</h1>
+        <h1 class="text-2xl font-semibold">Hướng dẫn sử dụng Pession</h1>
         <p class="text-sm text-gray-500 max-w-sm"></p>
         <a
           routerLink="/skills"
@@ -118,7 +118,7 @@ const SECTIONS: GuideSection[] = [
               >
                 <span class="material-icons text-[18px]">login</span>
               </span>
-              <h2 class="font-extrabold">1. Đăng nhập</h2>
+              <h2 class="font-semibold">1. Đăng nhập</h2>
             </div>
             <p class="text-sm text-gray-500">
               Dùng tài khoản Google — không cần đăng ký riêng. Lần đầu vào app,
@@ -139,12 +139,12 @@ const SECTIONS: GuideSection[] = [
                   alt=""
                   class="w-10 h-10"
                 />
-                <div class="font-extrabold">Pession</div>
+                <div class="font-semibold">Pession</div>
                 <span
                   class="btn-secondary !w-auto flex items-center gap-2 !py-2.5 !px-5 text-sm"
                 >
                   <span
-                    class="w-5 h-5 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[10px] font-black text-blue-500"
+                    class="w-5 h-5 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[10px] font-semibold text-blue-500"
                     >G</span
                   >
                   Đăng nhập với Google
@@ -161,7 +161,7 @@ const SECTIONS: GuideSection[] = [
               >
                 <span class="material-icons text-[18px]">home</span>
               </span>
-              <h2 class="font-extrabold">2. Trang chủ</h2>
+              <h2 class="font-semibold">2. Trang chủ</h2>
             </div>
             <p class="text-sm text-gray-500">
               Tổng quan riêng cho bạn: đội bạn quản lý, trận sắp tới và kết quả
@@ -177,7 +177,7 @@ const SECTIONS: GuideSection[] = [
               </div>
               <div class="bg-white p-4 flex flex-col gap-2.5">
                 <div
-                  class="text-xs font-extrabold uppercase tracking-wide text-gray-400"
+                  class="text-xs font-semibold text-gray-400"
                 >
                   Đội của tôi
                 </div>
@@ -185,7 +185,7 @@ const SECTIONS: GuideSection[] = [
                   class="flex items-center gap-2 p-2 rounded-lg bg-surface-muted"
                 >
                   <span
-                    class="w-7 h-7 rounded-full bg-primary-500 text-white flex items-center justify-center text-[11px] font-bold shrink-0"
+                    class="w-7 h-7 rounded-full bg-primary-500 text-white flex items-center justify-center text-[11px] font-semibold shrink-0"
                     >T9</span
                   >
                   <div class="flex-1 min-w-0">
@@ -194,7 +194,7 @@ const SECTIONS: GuideSection[] = [
                   </div>
                 </div>
                 <div
-                  class="text-xs font-extrabold uppercase tracking-wide text-gray-400 mt-1"
+                  class="text-xs font-semibold text-gray-400 mt-1"
                 >
                   Sắp diễn ra
                 </div>
@@ -219,7 +219,7 @@ const SECTIONS: GuideSection[] = [
               >
                 <span class="material-icons text-[18px]">emoji_events</span>
               </span>
-              <h2 class="font-extrabold">3. Giải đấu</h2>
+              <h2 class="font-semibold">3. Giải đấu</h2>
             </div>
             <p class="text-sm text-gray-500">
               Mỗi giải đấu có nhiều tab: Tổng quan, Đội bóng, Đội hình thi đấu,
@@ -231,14 +231,14 @@ const SECTIONS: GuideSection[] = [
               class="rounded-2xl border border-gray-100 shadow-card overflow-hidden"
             >
               <div
-                class="h-16 bg-gradient-to-br from-primary-500 to-primary-700 flex items-end p-3"
+                class="h-16 bg-primary-600 flex items-end p-3"
               >
-                <div class="text-white font-extrabold text-sm">
+                <div class="text-white font-semibold text-sm">
                   EF 2026 - Season 2
                 </div>
               </div>
               <div
-                class="flex gap-1.5 px-2 py-2 overflow-x-auto text-[10px] font-bold whitespace-nowrap border-b border-gray-100 bg-white"
+                class="flex gap-1.5 px-2 py-2 overflow-x-auto text-[10px] font-semibold whitespace-nowrap border-b border-gray-100 bg-white"
               >
                 <span
                   class="px-2 py-1 rounded-full bg-primary-500 text-white shrink-0"
@@ -274,7 +274,7 @@ const SECTIONS: GuideSection[] = [
             <div
               class="rounded-xl border border-primary-100 bg-primary-50 p-3 flex flex-col gap-1.5"
             >
-              <div class="text-xs font-extrabold text-primary-700 flex items-center gap-1">
+              <div class="text-xs font-semibold text-primary-700 flex items-center gap-1">
                 <span class="material-icons text-[14px]">groups</span>Loại giải "Đấu theo team"
               </div>
               <ul class="text-xs text-gray-600 flex flex-col gap-1 list-disc pl-4">
@@ -295,7 +295,7 @@ const SECTIONS: GuideSection[] = [
               >
                 <span class="material-icons text-[18px]">groups</span>
               </span>
-              <h2 class="font-extrabold">4. Đội bóng</h2>
+              <h2 class="font-semibold">4. Đội bóng</h2>
             </div>
             <p class="text-sm text-gray-500">
               Admin tạo đội bóng và gán người quản lý cho từng đội.
@@ -313,7 +313,7 @@ const SECTIONS: GuideSection[] = [
                   class="flex items-center gap-2 p-2 rounded-lg bg-surface-muted"
                 >
                   <span
-                    class="w-8 h-8 rounded-full bg-blue-400 text-white flex items-center justify-center text-xs font-bold shrink-0"
+                    class="w-8 h-8 rounded-full bg-blue-400 text-white flex items-center justify-center text-xs font-semibold shrink-0"
                     >T2</span
                   >
                   <div class="min-w-0">
@@ -327,7 +327,7 @@ const SECTIONS: GuideSection[] = [
                   class="flex items-center gap-2 p-2 rounded-lg bg-surface-muted"
                 >
                   <span
-                    class="w-8 h-8 rounded-full bg-amber-400 text-white flex items-center justify-center text-xs font-bold shrink-0"
+                    class="w-8 h-8 rounded-full bg-amber-400 text-white flex items-center justify-center text-xs font-semibold shrink-0"
                     >T9</span
                   >
                   <div class="min-w-0">
@@ -343,7 +343,7 @@ const SECTIONS: GuideSection[] = [
             <div
               class="rounded-xl border border-primary-100 bg-primary-50 p-3 flex flex-col gap-1.5"
             >
-              <div class="text-xs font-extrabold text-primary-700 flex items-center gap-1">
+              <div class="text-xs font-semibold text-primary-700 flex items-center gap-1">
                 <span class="material-icons text-[14px]">groups</span>Đội bóng trong giải "Đấu theo team"
               </div>
               <ul class="text-xs text-gray-600 flex flex-col gap-1 list-disc pl-4">
@@ -364,7 +364,7 @@ const SECTIONS: GuideSection[] = [
               >
                 <span class="material-icons text-[18px]">photo_camera</span>
               </span>
-              <h2 class="font-extrabold">5. Đội hình thi đấu</h2>
+              <h2 class="font-semibold">5. Đội hình thi đấu</h2>
             </div>
             <p class="text-sm text-gray-500">
               Mỗi đội có 4 ô ảnh đội hình. Ảnh có thể tự động gửi lên từ
@@ -420,7 +420,7 @@ const SECTIONS: GuideSection[] = [
               >
                 <span class="material-icons text-[18px]">sports_soccer</span>
               </span>
-              <h2 class="font-extrabold">6. Nhập / sửa kết quả</h2>
+              <h2 class="font-semibold">6. Nhập / sửa kết quả</h2>
             </div>
             <p class="text-sm text-gray-500">
               Admin nhập được mọi trận. Quản lý đội nhập được kết quả trận
@@ -439,20 +439,20 @@ const SECTIONS: GuideSection[] = [
                 <div class="p-4 flex items-center justify-center gap-5">
                   <div class="flex flex-col items-center gap-1">
                     <span
-                      class="w-9 h-9 rounded-full bg-primary-500 text-white flex items-center justify-center text-[11px] font-bold"
+                      class="w-9 h-9 rounded-full bg-primary-500 text-white flex items-center justify-center text-[11px] font-semibold"
                       >T9</span
                     >
                     <span class="text-[10px] font-semibold">Team 9</span>
-                    <span class="text-xl font-extrabold">3</span>
+                    <span class="text-xl font-semibold">3</span>
                   </div>
-                  <span class="text-gray-300 font-bold text-xs">VS</span>
+                  <span class="text-gray-300 font-semibold text-xs">VS</span>
                   <div class="flex flex-col items-center gap-1">
                     <span
-                      class="w-9 h-9 rounded-full bg-amber-400 text-white flex items-center justify-center text-[11px] font-bold"
+                      class="w-9 h-9 rounded-full bg-amber-400 text-white flex items-center justify-center text-[11px] font-semibold"
                       >T3</span
                     >
                     <span class="text-[10px] font-semibold">Team 3</span>
-                    <span class="text-xl font-extrabold">1</span>
+                    <span class="text-xl font-semibold">1</span>
                   </div>
                 </div>
                 <div class="px-4 pb-3">
@@ -467,7 +467,7 @@ const SECTIONS: GuideSection[] = [
             <div
               class="rounded-xl border border-primary-100 bg-primary-50 p-3 flex flex-col gap-1.5"
             >
-              <div class="text-xs font-extrabold text-primary-700 flex items-center gap-1">
+              <div class="text-xs font-semibold text-primary-700 flex items-center gap-1">
                 <span class="material-icons text-[14px]">groups</span>Nhập kết quả trong giải "Đấu theo team"
               </div>
               <ul class="text-xs text-gray-600 flex flex-col gap-1 list-disc pl-4">
@@ -487,7 +487,7 @@ const SECTIONS: GuideSection[] = [
               >
                 <span class="material-icons text-[18px]">leaderboard</span>
               </span>
-              <h2 class="font-extrabold">7. Xếp hạng</h2>
+              <h2 class="font-semibold">7. Xếp hạng</h2>
             </div>
             <p class="text-sm text-gray-500">
               Bảng xếp hạng tổng của tất cả quản lý, gộp điểm từ mọi giải đấu họ
@@ -504,21 +504,21 @@ const SECTIONS: GuideSection[] = [
               <div class="bg-white p-4 flex items-end justify-center gap-3">
                 <div class="flex flex-col items-center gap-1">
                   <span
-                    class="w-8 h-8 rounded-full bg-gray-300 text-white flex items-center justify-center text-[11px] font-bold"
+                    class="w-8 h-8 rounded-full bg-gray-300 text-white flex items-center justify-center text-[11px] font-semibold"
                     >2</span
                   >
                   <div class="w-14 h-10 bg-surface-muted rounded-t-lg"></div>
                 </div>
                 <div class="flex flex-col items-center gap-1">
                   <span
-                    class="w-9 h-9 rounded-full bg-amber-400 text-white flex items-center justify-center text-xs font-bold"
+                    class="w-9 h-9 rounded-full bg-amber-400 text-white flex items-center justify-center text-xs font-semibold"
                     >1</span
                   >
                   <div class="w-16 h-14 bg-amber-100 rounded-t-lg"></div>
                 </div>
                 <div class="flex flex-col items-center gap-1">
                   <span
-                    class="w-8 h-8 rounded-full bg-orange-300 text-white flex items-center justify-center text-[11px] font-bold"
+                    class="w-8 h-8 rounded-full bg-orange-300 text-white flex items-center justify-center text-[11px] font-semibold"
                     >3</span
                   >
                   <div class="w-14 h-8 bg-surface-muted rounded-t-lg"></div>
@@ -535,7 +535,7 @@ const SECTIONS: GuideSection[] = [
               >
                 <span class="material-icons text-[18px]">military_tech</span>
               </span>
-              <h2 class="font-extrabold">8. Đại sảnh Vinh danh</h2>
+              <h2 class="font-semibold">8. Đại sảnh Vinh danh</h2>
             </div>
             <p class="text-sm text-gray-500">
               Lưu lại nhà vô địch (cá nhân hoặc team) của từng mùa giải — chỉ admin thêm/sửa được.
@@ -553,13 +553,13 @@ const SECTIONS: GuideSection[] = [
                   >emoji_events</span
                 >
                 <div
-                  class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-200 to-amber-500 flex items-center justify-center"
+                  class="w-16 h-16 rounded-2xl bg-amber-100 flex items-center justify-center"
                 >
                   <span class="material-icons text-white text-[26px]"
                     >person</span
                   >
                 </div>
-                <div class="text-xs font-extrabold">PHUCNT18</div>
+                <div class="text-xs font-semibold">PHUCNT18</div>
                 <div class="text-[10px] text-gray-400">Mùa 2 · 9 điểm</div>
               </div>
             </div>
@@ -567,7 +567,7 @@ const SECTIONS: GuideSection[] = [
             <div
               class="rounded-xl border border-primary-100 bg-primary-50 p-3 flex flex-col gap-1.5"
             >
-              <div class="text-xs font-extrabold text-primary-700 flex items-center gap-1">
+              <div class="text-xs font-semibold text-primary-700 flex items-center gap-1">
                 <span class="material-icons text-[14px]">groups</span>Hai tab: Cá nhân và Team
               </div>
               <ul class="text-xs text-gray-600 flex flex-col gap-1 list-disc pl-4">
@@ -585,7 +585,7 @@ const SECTIONS: GuideSection[] = [
               >
                 <span class="material-icons text-[18px]">how_to_vote</span>
               </span>
-              <h2 class="font-extrabold">9. Bình chọn</h2>
+              <h2 class="font-semibold">9. Bình chọn</h2>
             </div>
             <p class="text-sm text-gray-500">
               Admin tạo bình chọn, mọi thành viên đã đăng nhập được vote — mỗi
@@ -600,7 +600,7 @@ const SECTIONS: GuideSection[] = [
                 <span class="w-2 h-2 rounded-full bg-primary-300"></span>
               </div>
               <div class="bg-white p-4 flex flex-col gap-2.5">
-                <div class="text-xs font-bold">Chọn MVP mùa này</div>
+                <div class="text-xs font-semibold">Chọn MVP mùa này</div>
                 <div>
                   <div class="flex justify-between text-[10px] text-gray-500">
                     <span>13DTH17</span><span>50% (1)</span>
@@ -639,10 +639,10 @@ const SECTIONS: GuideSection[] = [
               >
                 <span class="material-icons text-[18px]">notifications</span>
               </span>
-              <h2 class="font-extrabold">10. Thông báo</h2>
+              <h2 class="font-semibold">10. Thông báo</h2>
             </div>
             <p class="text-sm text-gray-500">
-              Bấm chuông 🔔 ở góc trên để xem. Admin thấy <b>toàn bộ</b> nhật ký
+              Bấm chuông <span class="material-icons align-middle text-[16px]">notifications</span> ở góc trên để xem. Admin thấy <b>toàn bộ</b> nhật ký
               hoạt động của app; người khác chỉ thấy việc liên quan tới mình
               (mình làm, hoặc đội mình được nhắc tới).
             </p>
@@ -656,13 +656,13 @@ const SECTIONS: GuideSection[] = [
               </div>
               <div class="bg-white p-3 flex flex-col gap-2">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold">Thông báo của tôi</span>
+                  <span class="text-xs font-semibold">Thông báo của tôi</span>
                   <span class="relative">
                     <span class="material-icons text-gray-400 text-[18px]"
                       >notifications</span
                     >
                     <span
-                      class="absolute -top-1 -right-1.5 min-w-[14px] h-3.5 px-0.5 rounded-full bg-accent-red text-white text-[8px] font-bold flex items-center justify-center"
+                      class="absolute -top-1 -right-1.5 min-w-[14px] h-3.5 px-0.5 rounded-full bg-accent-red text-white text-[8px] font-semibold flex items-center justify-center"
                       >2</span
                     >
                   </span>
@@ -700,7 +700,7 @@ const SECTIONS: GuideSection[] = [
                   >admin_panel_settings</span
                 >
               </span>
-              <h2 class="font-extrabold">11. Vai trò &amp; quyền hạn</h2>
+              <h2 class="font-semibold">11. Vai trò &amp; quyền hạn</h2>
             </div>
             <p class="text-sm text-gray-500">
               3 mức: <b>Admin</b> (toàn quyền), <b>Quản lý đội</b> (thành viên
@@ -719,39 +719,39 @@ const SECTIONS: GuideSection[] = [
                 <tbody>
                   <tr class="border-t border-gray-100">
                     <td class="py-2 px-3">Tạo/sửa/xoá giải đấu, đội bóng</td>
-                    <td class="text-center text-primary-600 font-bold">✓</td>
+                    <td class="text-center text-primary-600 font-semibold">✓</td>
                     <td class="text-center text-gray-300">—</td>
                     <td class="text-center text-gray-300">—</td>
                   </tr>
                   <tr class="border-t border-gray-100">
                     <td class="py-2 px-3">Thêm/xoá cầu thủ đội mình</td>
-                    <td class="text-center text-primary-600 font-bold">✓</td>
-                    <td class="text-center text-primary-600 font-bold">✓</td>
+                    <td class="text-center text-primary-600 font-semibold">✓</td>
+                    <td class="text-center text-primary-600 font-semibold">✓</td>
                     <td class="text-center text-gray-300">—</td>
                   </tr>
                   <tr class="border-t border-gray-100">
                     <td class="py-2 px-3">Nhập/sửa kết quả trận đội mình</td>
-                    <td class="text-center text-primary-600 font-bold">✓</td>
-                    <td class="text-center text-primary-600 font-bold">✓</td>
+                    <td class="text-center text-primary-600 font-semibold">✓</td>
+                    <td class="text-center text-primary-600 font-semibold">✓</td>
                     <td class="text-center text-gray-300">—</td>
                   </tr>
                   <tr class="border-t border-gray-100">
                     <td class="py-2 px-3">Xem toàn bộ Nhật ký hoạt động</td>
-                    <td class="text-center text-primary-600 font-bold">✓</td>
+                    <td class="text-center text-primary-600 font-semibold">✓</td>
                     <td class="text-center text-gray-300">—</td>
                     <td class="text-center text-gray-300">—</td>
                   </tr>
                   <tr class="border-t border-gray-100">
                     <td class="py-2 px-3">Xem thông báo của riêng mình</td>
-                    <td class="text-center text-primary-600 font-bold">✓</td>
-                    <td class="text-center text-primary-600 font-bold">✓</td>
-                    <td class="text-center text-primary-600 font-bold">✓</td>
+                    <td class="text-center text-primary-600 font-semibold">✓</td>
+                    <td class="text-center text-primary-600 font-semibold">✓</td>
+                    <td class="text-center text-primary-600 font-semibold">✓</td>
                   </tr>
                   <tr class="border-t border-gray-100">
                     <td class="py-2 px-3">Bình chọn</td>
-                    <td class="text-center text-primary-600 font-bold">✓</td>
-                    <td class="text-center text-primary-600 font-bold">✓</td>
-                    <td class="text-center text-primary-600 font-bold">✓</td>
+                    <td class="text-center text-primary-600 font-semibold">✓</td>
+                    <td class="text-center text-primary-600 font-semibold">✓</td>
+                    <td class="text-center text-primary-600 font-semibold">✓</td>
                   </tr>
                 </tbody>
               </table>

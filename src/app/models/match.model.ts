@@ -15,6 +15,11 @@ export interface Match {
   // team_match only: the football club each side played with.
   homeClub?: string | null;
   awayClub?: string | null;
+  // double_elim only: where a slot's entrant comes from — "W:<round>" (winner of that match) or
+  // "L:<round>" (its loser); null/absent when the entrant was known when the bracket was built.
+  // Kept after the slot is filled, so a corrected result can re-resolve the bracket.
+  homeSource?: string | null;
+  awaySource?: string | null;
   matchDate: number; // epoch millis
   matchTime: string; // "HH:mm"
   location: string;

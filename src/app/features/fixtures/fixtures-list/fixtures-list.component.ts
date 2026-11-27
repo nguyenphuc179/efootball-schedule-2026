@@ -58,7 +58,7 @@ import { Team } from '../../../models/team.model';
       } @else {
         @for (group of grouped(); track group.round) {
           <div>
-            <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wide mb-2">{{ roundHeading(group.round) }}</h3>
+            <h3 class="text-sm font-semibold text-gray-500 mb-2">{{ roundHeading(group.round) }}</h3>
             <div class="flex flex-col gap-2">
               @for (m of group.matches; track m.id) {
                 <app-match-row

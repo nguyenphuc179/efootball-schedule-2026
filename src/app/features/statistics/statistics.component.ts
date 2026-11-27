@@ -24,33 +24,33 @@ import { roundLabel } from '../../shared/utils/round-label.util';
     } @else {
       <div class="grid grid-cols-2 gap-3 mb-4">
         <div class="card text-center">
-          <div class="text-2xl font-extrabold text-primary-600">{{ stats()!.totalMatches }}</div>
+          <div class="text-2xl font-semibold text-primary-600">{{ stats()!.totalMatches }}</div>
           <div class="text-xs text-gray-500">{{ 'STATISTICS.TOTAL_MATCHES' | translate }}</div>
         </div>
         <div class="card text-center">
-          <div class="text-2xl font-extrabold text-primary-600">{{ stats()!.totalGoals }}</div>
+          <div class="text-2xl font-semibold text-primary-600">{{ stats()!.totalGoals }}</div>
           <div class="text-xs text-gray-500">{{ 'STATISTICS.TOTAL_GOALS' | translate }}</div>
         </div>
         <div class="card text-center">
-          <div class="text-2xl font-extrabold text-primary-600">{{ stats()!.averageGoalsPerMatch }}</div>
+          <div class="text-2xl font-semibold text-primary-600">{{ stats()!.averageGoalsPerMatch }}</div>
           <div class="text-xs text-gray-500">{{ 'STATISTICS.GOALS_PER_MATCH' | translate }}</div>
         </div>
         <div class="card text-center">
-          <div class="text-sm font-extrabold text-primary-600 truncate">{{ stats()!.topScoringTeam?.teamName ?? '—' }}</div>
+          <div class="text-sm font-semibold text-primary-600 truncate">{{ stats()!.topScoringTeam?.teamName ?? '—' }}</div>
           <div class="text-xs text-gray-500">{{ 'STATISTICS.TOP_SCORER' | translate: { goals: stats()!.topScoringTeam?.goals ?? 0 } }}</div>
         </div>
       </div>
 
       @if (hasResults()) {
         <div class="card mb-4">
-          <h3 class="font-bold text-sm mb-3">{{ 'STATISTICS.WIN_DISTRIBUTION' | translate }}</h3>
+          <h3 class="font-semibold text-sm mb-3">{{ 'STATISTICS.WIN_DISTRIBUTION' | translate }}</h3>
           <div class="h-52">
             <canvas baseChart [data]="doughnutData()" type="doughnut" [options]="doughnutOptions"></canvas>
           </div>
         </div>
 
         <div class="card">
-          <h3 class="font-bold text-sm mb-3">{{ 'STATISTICS.GOALS_PER_ROUND' | translate }}</h3>
+          <h3 class="font-semibold text-sm mb-3">{{ 'STATISTICS.GOALS_PER_ROUND' | translate }}</h3>
           <div class="h-52">
             <canvas baseChart [data]="barData()" type="bar" [options]="barOptions"></canvas>
           </div>

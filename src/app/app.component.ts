@@ -41,7 +41,7 @@ import { OfflineSyncService } from './core/services/offline-sync.service';
       <!-- Desktop sidenav -->
       @if (!chromeless()) {
         <aside class="hidden md:flex md:w-60 md:flex-col bg-white border-r border-gray-100 md:sticky md:top-0 md:h-dvh">
-          <div class="h-14 flex items-center gap-2 px-4 border-b border-gray-100 font-extrabold text-lg">
+          <div class="h-14 flex items-center gap-2 px-4 border-b border-gray-100 font-semibold text-lg">
             <img src="assets/images/logo-mark.png" alt="" class="w-6 h-6" /> Pession
           </div>
           <nav class="flex flex-col gap-1 p-3">
@@ -77,7 +77,7 @@ import { OfflineSyncService } from './core/services/offline-sync.service';
             class="hidden md:flex items-center justify-end gap-1 h-14 px-6 border-b border-gray-100 sticky top-0 bg-white/95 backdrop-blur z-20"
           >
             <button
-              class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 text-xs font-extrabold text-gray-500"
+              class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 text-xs font-semibold text-gray-500"
               (click)="lang.toggle()"
               [attr.aria-label]="'NAV.SWITCH_LANGUAGE' | translate"
             >

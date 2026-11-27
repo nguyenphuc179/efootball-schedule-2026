@@ -1,4 +1,4 @@
-export type TournamentType = 'round_robin' | 'knockout' | 'group_knockout' | 'team_match';
+export type TournamentType = 'round_robin' | 'knockout' | 'group_knockout' | 'team_match' | 'double_elim';
 
 /** A tournament is "in_progress" from creation until an admin ends it. */
 export type TournamentStatus = 'in_progress' | 'completed';
@@ -61,6 +61,7 @@ export const TOURNAMENT_TYPE_LABELS: Record<TournamentType, string> = {
   knockout: 'TOURNAMENT_TYPE.KNOCKOUT',
   group_knockout: 'TOURNAMENT_TYPE.GROUP_KNOCKOUT',
   team_match: 'TOURNAMENT_TYPE.TEAM_MATCH',
+  double_elim: 'TOURNAMENT_TYPE.DOUBLE_ELIM',
 };
 
 /** i18n keys (not display text) — pipe through `| translate` at the usage site. */

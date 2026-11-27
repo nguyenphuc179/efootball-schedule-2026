@@ -34,7 +34,7 @@ import { liveUserProfiles, uidsKey } from '../../../shared/utils/live-user-profi
         <div class="card">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <h1 class="text-lg font-extrabold">{{ poll()!.title }}</h1>
+              <h1 class="text-lg font-semibold">{{ poll()!.title }}</h1>
               <p class="text-xs text-gray-400 mt-0.5">
                 {{ 'POLLS.CREATED_BY' | translate: { name: poll()!.createdByName } }} · {{ timeAgo(poll()!.createdDate) }}
               </p>

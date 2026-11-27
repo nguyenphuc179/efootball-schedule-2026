@@ -21,7 +21,7 @@ type FilterTab = 'all' | TournamentStatus;
   template: `
     <div class="app-content-area px-4 pt-4 max-w-3xl mx-auto">
       <div class="flex items-center justify-between mb-4">
-        <h1 class="text-xl font-extrabold">{{ 'NAV.TOURNAMENTS' | translate }}</h1>
+        <h1 class="text-xl font-semibold">{{ 'NAV.TOURNAMENTS' | translate }}</h1>
         @if (auth.isAdmin()) {
           <a routerLink="/tournaments/create" class="btn-create">
             <span class="btn-create-icon"><span class="material-icons text-[20px]">add</span></span>
@@ -74,7 +74,7 @@ type FilterTab = 'all' | TournamentStatus;
                 }
               </div>
               <div class="flex-1 min-w-0">
-                <div class="font-bold truncate">{{ t.name }}</div>
+                <div class="font-semibold truncate">{{ t.name }}</div>
                 <div class="text-xs text-gray-500 mt-0.5 flex items-center gap-1">
                   <span class="material-icons text-[14px]">place</span>{{ t.location }}
                 </div>
@@ -84,7 +84,7 @@ type FilterTab = 'all' | TournamentStatus;
                     {{ statusLabels[t.status] | translate }}
                   </span>
                   <span
-                    class="badge text-white font-bold max-w-full truncate"
+                    class="badge text-white font-semibold max-w-full truncate"
                     style="background-color: #3b82f6"
                   >{{ 'TOURNAMENT_LIST.FORMAT_LABEL' | translate }}: {{ typeLabels[t.type] | translate }}</span>
                 </div>

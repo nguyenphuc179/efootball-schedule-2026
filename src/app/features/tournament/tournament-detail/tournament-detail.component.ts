@@ -11,39 +11,14 @@ import { AuthService } from '../../../core/services/auth.service';
 import { ActivityLogService } from '../../../core/services/activity-log.service';
 import { LoadingSpinnerComponent } from '../../../shared/components/loading-spinner/loading-spinner.component';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
-import { TeamListComponent } from '../../teams/team-list/team-list.component';
-import { LineupViewComponent } from '../../lineups/lineup-view.component';
-import { FixturesListComponent } from '../../fixtures/fixtures-list/fixtures-list.component';
-import { GroupStageComponent } from '../group-stage/group-stage.component';
-import { FinalStageComponent } from '../final-stage/final-stage.component';
-import { StandingsViewComponent } from '../../standings/standings-view/standings-view.component';
+import { deChampion } from '../../fixtures/double-elim.util';
 import { StandingsService } from '../../standings/standings.service';
-import { StatisticsComponent } from '../../statistics/statistics.component';
-import { TournamentPermissionsComponent } from '../tournament-permissions/tournament-permissions.component';
-import { TeamMatchComponent } from '../team-match/team-match.component';
-import { GroupStandingsComponent } from '../team-match/group-standings.component';
-import { FootballClubStatsComponent } from '../team-match/football-club-stats.component';
-import { HeadToHeadComponent } from '../team-match/head-to-head.component';
-import { StandingsExportComponent } from '../team-match/standings-export.component';
 import { SwipeDirective } from '../../../shared/directives/swipe.directive';
 import { OverflowMenuComponent } from '../../../shared/components/overflow-menu/overflow-menu.component';
 import { dateLocale } from '../../../core/services/language.service';
-import { TournamentOverviewComponent } from '../tournament-overview/tournament-overview.component';
+import { TabKey, TournamentTabPanelComponent } from './tournament-tab-panel.component';
 import { TOURNAMENT_TYPE_LABELS } from '../../../models/tournament.model';
 import { Match } from '../../../models/match.model';
-
-type TabKey =
-  | 'overview'
-  | 'teams'
-  | 'lineup'
-  | 'fixtures'
-  | 'results'
-  | 'groupStage'
-  | 'finalStage'
-  | 'teamMatch'
-  | 'standings'
-  | 'statistics'
-  | 'permissions';
 
 @Component({
   selector: 'app-tournament-detail',
@@ -52,22 +27,9 @@ type TabKey =
     CommonModule,
     RouterLink,
     LoadingSpinnerComponent,
-    TeamListComponent,
-    LineupViewComponent,
-    FixturesListComponent,
-    GroupStageComponent,
-    FinalStageComponent,
-    TeamMatchComponent,
-    GroupStandingsComponent,
-    FootballClubStatsComponent,
-    HeadToHeadComponent,
-    StandingsExportComponent,
-    StandingsViewComponent,
-    StatisticsComponent,
-    TournamentPermissionsComponent,
     SwipeDirective,
     OverflowMenuComponent,
-    TournamentOverviewComponent,
+    TournamentTabPanelComponent,
     TranslatePipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -89,7 +51,7 @@ type TabKey =
             <span class="material-icons">arrow_back</span>
           </button>
           <div class="absolute inset-x-0 bottom-0 z-10 text-white p-4">
-            <h1 class="text-xl font-extrabold">{{ tournament()!.name }}</h1>
+            <h1 class="text-xl font-semibold">{{ tournament()!.name }}</h1>
             <div class="text-xs opacity-90 flex items-center gap-3 mt-1">
               <span class="flex items-center gap-1"><span class="material-icons text-[14px]">place</span>{{ tournament()!.location }}</span>
               <span class="flex items-center gap-1"><span class="material-icons text-[14px]">event</span>{{ dateRange() }}</span>
@@ -190,68 +152,13 @@ type TabKey =
 
         <!-- Swipeable panel -->
         <div class="swipe-panel p-4" appSwipe (swipeLeft)="nextTab()" (swipeRight)="prevTab()">
-          @switch (visibleTab()) {
-            @case ('overview') {
-              <app-tournament-overview [tournament]="tournament()!" [matches]="matches()" (goToTab)="openTab($event)" />
-            }
-            @case ('teams') {
-              <app-team-list [tournamentId]="tournament()!.id" [maxTeams]="tournament()!.numberOfTeams" [tournamentType]="tournament()!.type" />
-            }
-            @case ('lineup') {
-              <app-lineup-view [tournamentId]="tournament()!.id" />
-            }
-            @case ('fixtures') {
-              <app-fixtures-list [tournamentId]="tournament()!.id" filter="upcoming" [canGenerate]="canGenerateFixtures()" />
-            }
-            @case ('results') {
-              <app-fixtures-list [tournamentId]="tournament()!.id" filter="completed" [canGenerate]="canGenerateFixtures()" />
-            }
-            @case ('groupStage') {
-              <app-group-stage
-                [tournamentId]="tournament()!.id"
-                [locked]="tournament()!.status === 'completed'"
-                [canGenerate]="canGenerateFixtures()"
-              />
-            }
-            @case ('finalStage') {
-              <app-final-stage
-                [tournamentId]="tournament()!.id"
-                [tournamentType]="tournament()!.type"
-                [locked]="tournament()!.status === 'completed'"
-                [canGenerate]="canGenerateFixtures()"
-              />
-            }
-            @case ('teamMatch') {
-              <app-team-match
-                [tournamentId]="tournament()!.id"
-                [locked]="tournament()!.status === 'completed'"
-                [canGenerate]="canGenerateFixtures()"
-              />
-            }
-            @case ('standings') {
-              @if (tournament()!.type === 'team_match') {
-                <div class="flex flex-col gap-4">
-                  <app-standings-export [tournamentId]="tournament()!.id" />
-                  <app-group-standings [tournamentId]="tournament()!.id" />
-                  <app-standings-view [tournamentId]="tournament()!.id" />
-                  <app-standings-view [tournamentId]="tournament()!.id" club="A" />
-                  <app-standings-view [tournamentId]="tournament()!.id" club="B" />
-                </div>
-              } @else {
-                <app-standings-view [tournamentId]="tournament()!.id" />
-              }
-            }
-            @case ('statistics') {
-              @if (tournament()!.type === 'team_match') {
-                <app-head-to-head [tournamentId]="tournament()!.id" />
-                <app-football-club-stats [tournamentId]="tournament()!.id" />
-              }
-              <app-statistics [tournamentId]="tournament()!.id" />
-            }
-            @case ('permissions') {
-              <app-tournament-permissions [tournamentId]="tournament()!.id" />
-            }
-          }
+          <app-tournament-tab-panel
+            [tournament]="tournament()!"
+            [tab]="visibleTab()"
+            [matches]="matches()"
+            [canGenerate]="canGenerateFixtures()"
+            (goToTab)="openTab($event)"
+          />
         </div>
       </div>
     }
@@ -280,7 +187,8 @@ export class TournamentDetailComponent {
     return !!uid && !!this.tournament()?.fixtureGeneratorUid && this.tournament()!.fixtureGeneratorUid === uid;
   });
 
-  private id = this.route.snapshot.paramMap.get('id')!;
+  /** Protected: the v2 page (TournamentDetailV2Component) extends this class. */
+  protected readonly id = this.route.snapshot.paramMap.get('id')!;
   tournament = toSignal(this.tournamentService.streamOne(this.id));
   matches = toSignal(this.matchService.streamByTournament(this.id), {
     initialValue: [] as Match[],
@@ -302,6 +210,7 @@ export class TournamentDetailComponent {
     const t = this.tournament();
     const ms = this.matches();
     if (!t || ms.length === 0) return false;
+    if (t.type === 'double_elim') return !!deChampion(ms);
     const final = ms.find((m) => m.round === 'Final');
     if (final) return final.status === 'completed';
     return (t.type === 'round_robin' || t.type === 'team_match') && ms.every((m) => m.status === 'completed');
@@ -326,7 +235,9 @@ export class TournamentDetailComponent {
           ]
         : type === 'knockout'
           ? [{ key: 'finalStage', label: 'TOURNAMENT_DETAIL.TAB_BRACKET', short: 'TOURNAMENT_DETAIL.TAB_BRACKET' }]
-          : type === 'team_match'
+          : type === 'double_elim'
+            ? [{ key: 'doubleElim', label: 'TOURNAMENT_DETAIL.TAB_BRACKET', short: 'TOURNAMENT_DETAIL.TAB_BRACKET' }]
+            : type === 'team_match'
             ? [{ key: 'teamMatch', label: 'TOURNAMENT_DETAIL.TAB_TEAM_MATCH', short: 'TOURNAMENT_DETAIL.TAB_TEAM_MATCH' }]
             : [
                 { key: 'fixtures', label: 'TOURNAMENT_DETAIL.TAB_FIXTURES', short: 'TOURNAMENT_DETAIL.TAB_FIXTURES' },

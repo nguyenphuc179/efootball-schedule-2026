@@ -10,7 +10,7 @@ import {
 import { Firestore, doc, docData, getDoc, setDoc, updateDoc } from '@angular/fire/firestore';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Observable, of, switchMap } from 'rxjs';
-import { AppUser, UserRole, createDefaultAppUser } from '../../models/user.model';
+import { AppUser, UiVersion, UserRole, createDefaultAppUser } from '../../models/user.model';
 
 /**
  * Central authentication + role resolution service.
@@ -141,5 +141,10 @@ export class AuthService {
    */
   async setUserPhotoURL(uid: string, photoURL: string | null): Promise<void> {
     await updateDoc(doc(this.firestore, `users/${uid}`), { photoURL });
+  }
+
+  /** Remembers the user's old/new UI pick on their own profile (a self-edit firestore.rules allow). */
+  async setUserUiVersion(uid: string, uiVersion: UiVersion): Promise<void> {
+    await updateDoc(doc(this.firestore, `users/${uid}`), { uiVersion });
   }
 }

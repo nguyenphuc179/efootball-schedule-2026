@@ -14,7 +14,12 @@ export interface AppUser {
   disabled?: boolean; // admin lock-out: blocked by firestore.rules + force sign-out
   favoriteTeamIds: string[];
   createdDate: number; // epoch millis
+  /** Which UI the user picked in the account menu (see UiVersionService); absent = app default. */
+  uiVersion?: UiVersion | null;
 }
+
+/** `v1` is the original UI; `v2` the redesign being rolled out screen by screen. */
+export type UiVersion = 'v1' | 'v2';
 
 /** The name to show for a user across the app: admin override → login name → email → fallback. */
 export function userDisplayName(

@@ -4,7 +4,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { Match, matchScoreText, matchWinner } from '../../../models/match.model';
 import { initialsAvatar } from '../../utils/avatar.util';
 import { playerLabel } from '../../utils/player-label.util';
-import { roundLabel } from '../../utils/round-label.util';
+import { dePlaceholderLabel, roundLabel } from '../../utils/round-label.util';
+import { deMatchNo, isDoubleElimRound } from '../../../features/fixtures/double-elim.util';
 import { TeamAvatar } from '../../utils/team-avatar.util';
 
 /**
@@ -23,12 +24,12 @@ import { TeamAvatar } from '../../utils/team-avatar.util';
         [routerLink]="showResultLink() ? ['/matches', match().id, 'result'] : null"
         class="flex items-center gap-3 bg-white rounded-lg border border-gray-100 px-3 py-2.5 no-underline text-inherit"
       >
-        <span class="text-xs font-bold text-gray-400 shrink-0">VS</span>
+        <span class="text-xs font-semibold text-gray-400 shrink-0">VS</span>
         @if (sideAvatarOf(side).src; as src) {
           <img [src]="src" alt="" class="w-8 h-8 rounded-full object-cover shrink-0" referrerpolicy="no-referrer" (error)="markBad(side)" />
         } @else {
           <span
-            class="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0"
+            class="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-semibold shrink-0"
             [style.background-color]="sideAvatarOf(side).bg"
             [style.color]="sideAvatarOf(side).fg"
           >{{ sideAvatarOf(side).initials }}</span>
@@ -39,14 +40,14 @@ import { TeamAvatar } from '../../utils/team-avatar.util';
             <div class="text-[11px] text-gray-400 truncate">{{ compactSubtitle() }}</div>
           }
           @if (compactClubs(); as c) {
-            <div class="flex items-center gap-1 mt-0.5 text-[11px] font-bold min-w-0">
+            <div class="flex items-center gap-1 mt-0.5 text-[11px] font-semibold min-w-0">
               <span class="inline-flex items-center gap-0.5 rounded px-1 bg-primary-50 text-primary-700 truncate"><span class="material-icons text-[11px]">shield</span>{{ c.own || '?' }}</span>
               <span class="text-gray-400 shrink-0">vs</span>
               <span class="inline-flex items-center gap-0.5 rounded px-1 bg-gray-100 text-gray-600 truncate"><span class="material-icons text-[11px]">shield</span>{{ c.opp || '?' }}</span>
             </div>
           }
         </div>
-        <span class="shrink-0 text-sm font-extrabold tabular-nums whitespace-nowrap" [class]="scoreClass()">{{ ownScoreText() }}</span>
+        <span class="shrink-0 text-sm font-semibold tabular-nums whitespace-nowrap" [class]="scoreClass()">{{ ownScoreText() }}</span>
         @if (showResultLink()) {
           <span class="material-icons text-[18px] text-gray-400 shrink-0">{{ played() ? 'edit' : 'add_circle_outline' }}</span>
         }
@@ -58,14 +59,14 @@ import { TeamAvatar } from '../../utils/team-avatar.util';
     >
       @if (match().groupName) {
         <div class="hidden sm:flex items-center gap-1.5 shrink-0 sm:w-24">
-          <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold flex items-center justify-center shrink-0">
+          <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-500 text-[10px] font-semibold flex items-center justify-center shrink-0">
             {{ groupLetter() }}
           </span>
           <span class="text-[11px] text-gray-400 truncate">{{ roundLabel() }}</span>
         </div>
       } @else if (showRound() && roundLabel()) {
         <div class="hidden sm:flex items-center gap-1.5 shrink-0 sm:w-28">
-          <span class="h-6 px-1.5 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold flex items-center justify-center shrink-0">
+          <span class="h-6 px-1.5 rounded-full bg-gray-100 text-gray-500 text-[10px] font-semibold flex items-center justify-center shrink-0">
             {{ roundBadge() }}
           </span>
           <span class="text-[11px] text-gray-400 truncate">{{ roundLabel() }}</span>
@@ -79,28 +80,28 @@ import { TeamAvatar } from '../../utils/team-avatar.util';
             <div class="text-[11px] text-gray-400 truncate">{{ mgr }}</div>
           }
           @if (match().homeClub; as c) {
-            <div><span class="inline-flex max-w-full items-center gap-1 rounded-md px-1.5 py-0.5 mt-0.5 text-xs font-bold bg-primary-50 text-primary-700"><span class="material-icons text-[12px]">shield</span><span class="truncate">{{ c }}</span></span></div>
+            <div><span class="inline-flex max-w-full items-center gap-1 rounded-md px-1.5 py-0.5 mt-0.5 text-xs font-semibold bg-primary-50 text-primary-700"><span class="material-icons text-[12px]">shield</span><span class="truncate">{{ c }}</span></span></div>
           }
         </div>
         @if (homeAvatar().src; as src) {
           <img [src]="src" alt="" class="w-7 h-7 rounded-full object-cover shrink-0" referrerpolicy="no-referrer" (error)="homeBad.set(true)" />
         } @else {
           <span
-            class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0"
+            class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold shrink-0"
             [style.background-color]="homeAvatar().bg"
             [style.color]="homeAvatar().fg"
           >{{ homeAvatar().initials }}</span>
         }
       </div>
 
-      <span class="shrink-0 min-w-[3rem] px-1 text-center text-sm font-extrabold tabular-nums whitespace-nowrap" [class]="scoreClass()">{{ scoreText() }}</span>
+      <span class="shrink-0 min-w-[3rem] px-1 text-center text-sm font-semibold tabular-nums whitespace-nowrap" [class]="scoreClass()">{{ scoreText() }}</span>
 
       <div class="flex-1 flex items-center gap-2 min-w-0">
         @if (awayAvatar().src; as src) {
           <img [src]="src" alt="" class="w-7 h-7 rounded-full object-cover shrink-0" referrerpolicy="no-referrer" (error)="awayBad.set(true)" />
         } @else {
           <span
-            class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0"
+            class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold shrink-0"
             [style.background-color]="awayAvatar().bg"
             [style.color]="awayAvatar().fg"
           >{{ awayAvatar().initials }}</span>
@@ -111,7 +112,7 @@ import { TeamAvatar } from '../../utils/team-avatar.util';
             <div class="text-[11px] text-gray-400 truncate">{{ mgr }}</div>
           }
           @if (match().awayClub; as c) {
-            <div><span class="inline-flex max-w-full items-center gap-1 rounded-md px-1.5 py-0.5 mt-0.5 text-xs font-bold bg-primary-50 text-primary-700"><span class="material-icons text-[12px]">shield</span><span class="truncate">{{ c }}</span></span></div>
+            <div><span class="inline-flex max-w-full items-center gap-1 rounded-md px-1.5 py-0.5 mt-0.5 text-xs font-semibold bg-primary-50 text-primary-700"><span class="material-icons text-[12px]">shield</span><span class="truncate">{{ c }}</span></span></div>
           }
         </div>
       </div>
@@ -212,6 +213,8 @@ export class MatchRowComponent {
     const m = this.match();
     const name = side === 'home' ? m.homeTeamName : m.awayTeamName;
     if (!name) return this.translate.instant('MATCH.TBD');
+    const deSlot = dePlaceholderLabel(name, this.translate);
+    if (deSlot) return deSlot;
     if (/^(?:Winner|Loser) /.test(name)) {
       return name
         .replace(/^Winner /, this.translate.instant('MATCH.WINNER_ABBR') + ' ')
@@ -231,6 +234,7 @@ export class MatchRowComponent {
   /** Short chip shown on mobile where the full round label doesn't fit. */
   roundBadge = computed(() => {
     this.translate.currentLang();
+    if (isDoubleElimRound(this.match().round)) return '#' + deMatchNo(this.match().round);
     const r = this.match().round.toLowerCase();
     if (r.startsWith('quarter')) return this.translate.instant('MATCH.QF_ABBR');
     if (r.startsWith('semi')) return this.translate.instant('MATCH.SF_ABBR');
@@ -254,7 +258,7 @@ export class MatchRowComponent {
   nameClass(side: 'home' | 'away'): string {
     const w = this.winner();
     if (!w) return '';
-    return w === side ? 'font-bold' : 'text-gray-500';
+    return w === side ? 'font-semibold' : 'text-gray-500';
   }
 
   scoreClass(): string {

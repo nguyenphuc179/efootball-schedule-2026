@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { TranslatePipe } from '@ngx-translate/core';
+import { TelegramSendButtonComponent } from '../../telegram/telegram-send-button.component';
 import { MatchService } from '../../fixtures/match.service';
 import { TeamService } from '../../teams/team.service';
 import { FixtureGeneratorService } from '../../fixtures/fixture-generator.service';
@@ -28,7 +29,7 @@ import { firstValueFrom } from 'rxjs';
 @Component({
   selector: 'app-team-match',
   standalone: true,
-  imports: [CommonModule, MatchRowComponent, EmptyStateComponent, AppSelectComponent, TranslatePipe],
+  imports: [CommonModule, MatchRowComponent, EmptyStateComponent, AppSelectComponent, TranslatePipe, TelegramSendButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (!hasGroupSetup()) {
@@ -47,24 +48,24 @@ import { firstValueFrom } from 'rxjs';
         <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-6">
           <!-- Team A -->
           <div class="flex flex-col items-center gap-2 text-center">
-            <span class="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-extrabold tracking-wider text-white shadow" style="background-color: #3b82f6">
+            <span class="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold text-white shadow" style="background-color: #3b82f6">
               @if (leader() === 'A') { <span class="material-icons text-[14px]">emoji_events</span> }
-              {{ 'TEAM_MATCH.GROUP_A' | translate | uppercase }}
+              {{ 'TEAM_MATCH.GROUP_A' | translate }}
             </span>
-            <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400 -mb-1">{{ 'TEAM_MATCH.TOTAL_POINTS' | translate }}</div>
+            <div class="text-[10px] sm:text-xs font-semibold text-gray-400 -mb-1">{{ 'TEAM_MATCH.TOTAL_POINTS' | translate }}</div>
             <div
-              class="text-5xl sm:text-7xl font-black leading-none tabular-nums"
+              class="text-5xl sm:text-7xl font-semibold leading-none tabular-nums"
               [style.color]="'#60a5fa'"
               [style.text-shadow]="leader() === 'A' ? '0 0 28px #60a5fa99' : 'none'"
             >{{ groupAStats().points }}</div>
             <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-              <span class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-extrabold tabular-nums bg-primary-50 text-primary-700">{{ groupAStats().wins }}<span class="text-[8px] sm:text-[9px] font-bold opacity-80">{{ 'STANDINGS.WON_ABBR' | translate }}</span></span>
-              <span class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-extrabold tabular-nums bg-gray-100 text-gray-600">{{ groupAStats().draws }}<span class="text-[8px] sm:text-[9px] font-bold opacity-80">{{ 'STANDINGS.DRAWN_ABBR' | translate }}</span></span>
-              <span class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-extrabold tabular-nums bg-red-50 text-accent-red">{{ groupAStats().losses }}<span class="text-[8px] sm:text-[9px] font-bold opacity-80">{{ 'STANDINGS.LOST_ABBR' | translate }}</span></span>
+              <span class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-semibold tabular-nums bg-primary-50 text-primary-700">{{ groupAStats().wins }}<span class="text-[8px] sm:text-[9px] font-semibold opacity-80">{{ 'STANDINGS.WON_ABBR' | translate }}</span></span>
+              <span class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-semibold tabular-nums bg-gray-100 text-gray-600">{{ groupAStats().draws }}<span class="text-[8px] sm:text-[9px] font-semibold opacity-80">{{ 'STANDINGS.DRAWN_ABBR' | translate }}</span></span>
+              <span class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-semibold tabular-nums bg-red-50 text-accent-red">{{ groupAStats().losses }}<span class="text-[8px] sm:text-[9px] font-semibold opacity-80">{{ 'STANDINGS.LOST_ABBR' | translate }}</span></span>
               <span
-                class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-extrabold tabular-nums"
+                class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-semibold tabular-nums"
                 [class]="groupAStats().goalDifference > 0 ? 'bg-primary-500 text-white' : groupAStats().goalDifference < 0 ? 'bg-accent-red text-white' : 'bg-gray-200 text-gray-600'"
-              ><span class="text-[8px] sm:text-[9px] font-bold opacity-80">{{ 'STANDINGS.GD_ABBR' | translate }}</span>{{ groupAStats().goalDifference > 0 ? '+' : '' }}{{ groupAStats().goalDifference }}</span>
+              ><span class="text-[8px] sm:text-[9px] font-semibold opacity-80">{{ 'STANDINGS.GD_ABBR' | translate }}</span>{{ groupAStats().goalDifference > 0 ? '+' : '' }}{{ groupAStats().goalDifference }}</span>
             </div>
           </div>
 
@@ -73,7 +74,7 @@ import { firstValueFrom } from 'rxjs';
             <span class="w-11 h-11 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center">
               <span class="material-icons text-[26px]">sports_soccer</span>
             </span>
-            <span class="text-sm font-extrabold tabular-nums">{{ completedCount() }}<span class="text-gray-400">/{{ matches().length }}</span></span>
+            <span class="text-sm font-semibold tabular-nums">{{ completedCount() }}<span class="text-gray-400">/{{ matches().length }}</span></span>
             <div class="w-20 sm:w-28 h-1.5 rounded-full bg-gray-200 overflow-hidden">
               <div class="h-full rounded-full" style="background-image: linear-gradient(90deg, #3b82f6, #ec4899)" [style.width.%]="progressPct()"></div>
             </div>
@@ -81,24 +82,24 @@ import { firstValueFrom } from 'rxjs';
 
           <!-- Team B -->
           <div class="flex flex-col items-center gap-2 text-center">
-            <span class="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-extrabold tracking-wider text-white shadow" style="background-color: #ec4899">
+            <span class="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold text-white shadow" style="background-color: #ec4899">
               @if (leader() === 'B') { <span class="material-icons text-[14px]">emoji_events</span> }
-              {{ 'TEAM_MATCH.GROUP_B' | translate | uppercase }}
+              {{ 'TEAM_MATCH.GROUP_B' | translate }}
             </span>
-            <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400 -mb-1">{{ 'TEAM_MATCH.TOTAL_POINTS' | translate }}</div>
+            <div class="text-[10px] sm:text-xs font-semibold text-gray-400 -mb-1">{{ 'TEAM_MATCH.TOTAL_POINTS' | translate }}</div>
             <div
-              class="text-5xl sm:text-7xl font-black leading-none tabular-nums"
+              class="text-5xl sm:text-7xl font-semibold leading-none tabular-nums"
               [style.color]="'#f472b6'"
               [style.text-shadow]="leader() === 'B' ? '0 0 28px #f472b699' : 'none'"
             >{{ groupBStats().points }}</div>
             <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-              <span class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-extrabold tabular-nums bg-primary-50 text-primary-700">{{ groupBStats().wins }}<span class="text-[8px] sm:text-[9px] font-bold opacity-80">{{ 'STANDINGS.WON_ABBR' | translate }}</span></span>
-              <span class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-extrabold tabular-nums bg-gray-100 text-gray-600">{{ groupBStats().draws }}<span class="text-[8px] sm:text-[9px] font-bold opacity-80">{{ 'STANDINGS.DRAWN_ABBR' | translate }}</span></span>
-              <span class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-extrabold tabular-nums bg-red-50 text-accent-red">{{ groupBStats().losses }}<span class="text-[8px] sm:text-[9px] font-bold opacity-80">{{ 'STANDINGS.LOST_ABBR' | translate }}</span></span>
+              <span class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-semibold tabular-nums bg-primary-50 text-primary-700">{{ groupBStats().wins }}<span class="text-[8px] sm:text-[9px] font-semibold opacity-80">{{ 'STANDINGS.WON_ABBR' | translate }}</span></span>
+              <span class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-semibold tabular-nums bg-gray-100 text-gray-600">{{ groupBStats().draws }}<span class="text-[8px] sm:text-[9px] font-semibold opacity-80">{{ 'STANDINGS.DRAWN_ABBR' | translate }}</span></span>
+              <span class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-semibold tabular-nums bg-red-50 text-accent-red">{{ groupBStats().losses }}<span class="text-[8px] sm:text-[9px] font-semibold opacity-80">{{ 'STANDINGS.LOST_ABBR' | translate }}</span></span>
               <span
-                class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-extrabold tabular-nums"
+                class="inline-flex items-baseline gap-0.5 rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[11px] sm:text-sm font-semibold tabular-nums"
                 [class]="groupBStats().goalDifference > 0 ? 'bg-primary-500 text-white' : groupBStats().goalDifference < 0 ? 'bg-accent-red text-white' : 'bg-gray-200 text-gray-600'"
-              ><span class="text-[8px] sm:text-[9px] font-bold opacity-80">{{ 'STANDINGS.GD_ABBR' | translate }}</span>{{ groupBStats().goalDifference > 0 ? '+' : '' }}{{ groupBStats().goalDifference }}</span>
+              ><span class="text-[8px] sm:text-[9px] font-semibold opacity-80">{{ 'STANDINGS.GD_ABBR' | translate }}</span>{{ groupBStats().goalDifference > 0 ? '+' : '' }}{{ groupBStats().goalDifference }}</span>
             </div>
           </div>
         </div>
@@ -106,7 +107,7 @@ import { firstValueFrom } from 'rxjs';
         @if (winnerLabel()) {
           <div class="mt-5 flex justify-center">
             <span
-              class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold border"
+              class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold border"
               [class]="winnerLabel()!.color"
               style="background-color: rgba(245, 166, 35, 0.14); border-color: rgba(245, 166, 35, 0.45)"
             >
@@ -131,12 +132,13 @@ import { firstValueFrom } from 'rxjs';
               </button>
             }
             @if (matches().length > 0) {
-              <button class="btn-secondary flex items-center gap-1.5 !py-2 !px-4 text-sm" (click)="exportImage()">
+              <button data-export="results" class="btn-secondary flex items-center gap-1.5 !py-2 !px-4 text-sm" (click)="exportImage()">
                 <span class="material-icons text-[18px]">download</span>{{ 'TEAM_MATCH.DOWNLOAD' | translate }}
               </button>
               <button class="btn-secondary flex items-center gap-1.5 !py-2 !px-4 text-sm" (click)="share()">
                 <span class="material-icons text-[18px]">share</span>{{ 'TEAM_MATCH.SHARE' | translate }}
               </button>
+              <app-telegram-send-button [render]="imageFn" [caption]="exportTitle()" [filename]="exportTitle() + '.png'" />
             }
           </div>
           @if (generateError()) {
@@ -163,7 +165,7 @@ import { firstValueFrom } from 'rxjs';
           @for (opt of statusChips; track opt.value) {
             <button
               type="button"
-              class="px-3 py-1 rounded-full text-xs font-bold !min-h-0 h-8"
+              class="px-3 py-1 rounded-full text-xs font-semibold !min-h-0 h-8"
               [class]="statusFilter() === opt.value ? 'bg-primary-500 text-white' : 'bg-surface-muted text-gray-500'"
               (click)="statusFilter.set(opt.value)"
             >{{ opt.label | translate }}</button>
@@ -171,7 +173,7 @@ import { firstValueFrom } from 'rxjs';
           @if (myTeamIds().size > 0) {
             <button
               type="button"
-              class="px-3 py-1 rounded-full text-xs font-bold !min-h-0 h-8 flex items-center gap-1"
+              class="px-3 py-1 rounded-full text-xs font-semibold !min-h-0 h-8 flex items-center gap-1"
               [class]="mineOnly() ? 'bg-accent-amber text-white' : 'bg-surface-muted text-gray-500'"
               (click)="mineOnly.set(!mineOnly())"
             ><span class="material-icons text-[14px]">person</span>{{ 'TEAM_MATCH.MINE' | translate }}</button>
@@ -215,13 +217,13 @@ import { firstValueFrom } from 'rxjs';
                 @if (av.src) {
                   <img [src]="av.src" alt="" class="w-8 h-8 rounded-full object-cover shrink-0" referrerpolicy="no-referrer" />
                 } @else {
-                  <span class="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0" [style.background-color]="av.bg" [style.color]="av.fg">{{ av.initials }}</span>
+                  <span class="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-semibold shrink-0" [style.background-color]="av.bg" [style.color]="av.fg">{{ av.initials }}</span>
                 }
               }
-              <span class="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-white shrink-0" [style.background-color]="color">
-                {{ (teamGroup(group.player) === 'B' ? 'TEAM_MATCH.GROUP_B' : 'TEAM_MATCH.GROUP_A') | translate | uppercase }}
+              <span class="rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-white shrink-0" [style.background-color]="color">
+                {{ (teamGroup(group.player) === 'B' ? 'TEAM_MATCH.GROUP_B' : 'TEAM_MATCH.GROUP_A') | translate }}
               </span>
-              <span class="min-w-0 flex-1 truncate font-bold text-sm">{{ group.player.teamName }}@if (group.player.manager) {<span class="font-medium text-gray-400">&nbsp;({{ group.player.manager }})</span>}</span>
+              <span class="min-w-0 flex-1 truncate font-semibold text-sm">{{ group.player.teamName }}@if (group.player.manager) {<span class="font-medium text-gray-400">&nbsp;({{ group.player.manager }})</span>}</span>
             </button>
             @if (open) {
             <div class="flex flex-col gap-2">
@@ -449,6 +451,7 @@ export class TeamMatchComponent {
     const b = this.groupBStats();
     const verdict = this.winnerLabel();
     return {
+      pointsLabel: this.translate.instant('TEAM_MATCH.TOTAL_POINTS'),
       leftLabel: this.translate.instant('TEAM_MATCH.GROUP_A').toUpperCase(),
       leftPoints: a.points,
       leftRecord: record(a),
@@ -460,7 +463,7 @@ export class TeamMatchComponent {
     };
   }
 
-  private exportTitle(): string {
+  exportTitle(): string {
     return this.tournamentDoc()?.name ?? 'Team battle';
   }
 
@@ -473,13 +476,21 @@ export class TeamMatchComponent {
     this.shareTimer = setTimeout(() => this.shareMessage.set(null), 9000);
   }
 
-  /** "Share" the results image — see `shareImage`. */
-  async share(): Promise<void> {
-    const title = this.exportTitle();
-    const png = renderPng(title, buildExportRows(this.matches(), this.teams()), this.exportSummary()).then((b) => {
+  /** The results image, rejecting when the canvas couldn't produce one. */
+  private image(): Promise<Blob> {
+    return renderPng(this.exportTitle(), buildExportRows(this.matches(), this.teams()), this.exportSummary()).then((b) => {
       if (!b) throw new Error('no image');
       return b;
     });
+  }
+
+  /** Bound to the Telegram button so it sends the same image as Download. */
+  imageFn = () => this.image();
+
+  /** "Share" the results image — see `shareImage`. */
+  async share(): Promise<void> {
+    const title = this.exportTitle();
+    const png = this.image();
     const result = await shareImage(png, title, this.tournamentDoc()?.facebookGroupUrl);
     const key = { copied: 'TEAM_MATCH.SHARE_COPIED', 'copied-no-group': 'TEAM_MATCH.SHARE_NO_GROUP', failed: 'TEAM_MATCH.SHARE_FAILED' }[result as string];
     if (key) this.flashShare(key);

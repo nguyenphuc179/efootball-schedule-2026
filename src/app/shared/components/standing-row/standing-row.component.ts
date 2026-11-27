@@ -11,11 +11,11 @@ import { StandingRow } from '../../../models/standing.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="card flex items-center gap-3 !py-3">
-      <div class="w-7 text-center font-bold text-gray-500 shrink-0">{{ row.position }}</div>
+      <div class="w-7 text-center font-semibold text-gray-500 shrink-0">{{ row.position }}</div>
       @if (row.teamLogo) {
         <img [src]="row.teamLogo" [alt]="row.teamName" class="w-8 h-8 rounded-full object-cover shrink-0" width="32" height="32" />
       } @else {
-        <div class="w-8 h-8 rounded-full bg-primary-50 text-primary-600 flex items-center justify-center shrink-0 font-bold text-xs">
+        <div class="w-8 h-8 rounded-full bg-primary-50 text-primary-600 flex items-center justify-center shrink-0 font-semibold text-xs">
           {{ row.teamName.slice(0, 2).toUpperCase() }}
         </div>
       }
@@ -27,8 +27,8 @@ import { StandingRow } from '../../../models/standing.model';
         </div>
       </div>
       <div class="text-right shrink-0">
-        <div class="font-extrabold text-lg leading-none">{{ row.points }}</div>
-        <div class="text-[10px] text-gray-400 uppercase tracking-wide">{{ 'STANDINGS.PTS_ABBR' | translate }}</div>
+        <div class="font-semibold text-lg leading-none">{{ row.points }}</div>
+        <div class="text-[10px] text-gray-400">{{ 'STANDINGS.PTS_ABBR' | translate }}</div>
       </div>
     </div>
   `,

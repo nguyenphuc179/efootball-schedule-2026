@@ -59,6 +59,8 @@ export class ThemeService {
     this.isDark.set(dark);
     const root = document.documentElement;
     root.classList.toggle('dark', dark);
+    // Same fact as an attribute, for theme blocks keyed on it (the v2 tokens in src/ui-v2.css).
+    root.setAttribute('data-mode', dark ? 'dark' : 'light');
     root.style.colorScheme = dark ? 'dark' : 'light';
   }
 }

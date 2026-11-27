@@ -27,7 +27,7 @@ import { downscaleToDataUri } from '../../shared/utils/image-downscale.util';
                 (error)="photoFailed.set(true)"
               />
             } @else {
-              <span class="text-2xl font-bold" [style.color]="avatar().fg">{{ avatar().initials }}</span>
+              <span class="text-2xl font-semibold" [style.color]="avatar().fg">{{ avatar().initials }}</span>
             }
           </div>
           <button
@@ -41,7 +41,7 @@ import { downscaleToDataUri } from '../../shared/utils/image-downscale.util';
           </button>
           <input #avatarFileInput type="file" accept="image/*" hidden (change)="onAvatarSelected($event)" />
         </div>
-        <div class="font-bold text-lg">{{ auth.displayName() }}</div>
+        <div class="font-semibold text-lg">{{ auth.displayName() }}</div>
         <div class="text-sm text-gray-400">{{ auth.appUser()?.email }}</div>
         @if (auth.appUser()) {
           <span class="badge bg-primary-50 text-primary-700 capitalize">{{ roleLabelKey() | translate }}</span>
@@ -56,6 +56,16 @@ import { downscaleToDataUri } from '../../shared/utils/image-downscale.util';
           <a routerLink="/members" class="flex items-center gap-3 px-4 py-3 no-underline text-inherit">
             <span class="material-icons text-[20px] text-gray-500">group</span>
             <span class="flex-1 text-sm font-semibold">{{ 'MEMBERS.TITLE' | translate }}</span>
+            <span class="material-icons text-gray-300">chevron_right</span>
+          </a>
+          <a routerLink="/telegram" class="flex items-center gap-3 px-4 py-3 no-underline text-inherit">
+            <span class="material-icons text-[20px] text-gray-500">send</span>
+            <span class="flex-1 text-sm font-semibold">{{ 'TELEGRAM.TITLE' | translate }}</span>
+            <span class="material-icons text-gray-300">chevron_right</span>
+          </a>
+          <a routerLink="/ccaf" class="flex items-center gap-3 px-4 py-3 no-underline text-inherit">
+            <span class="material-icons text-[20px] text-gray-500">school</span>
+            <span class="flex-1 text-sm font-semibold">Ôn thi CCAF</span>
             <span class="material-icons text-gray-300">chevron_right</span>
           </a>
         }

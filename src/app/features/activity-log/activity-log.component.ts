@@ -89,7 +89,7 @@ const ICONS: Record<ActivityAction, string> = {
   template: `
     <div class="app-content-area px-4 pt-4 max-w-2xl mx-auto">
       <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
-        <h1 class="text-xl font-extrabold">{{ (auth.isAdmin() ? 'ACTIVITY_LOG.TITLE' : 'ACTIVITY_LOG.MY_TITLE') | translate }}</h1>
+        <h1 class="text-xl font-semibold">{{ (auth.isAdmin() ? 'ACTIVITY_LOG.TITLE' : 'ACTIVITY_LOG.MY_TITLE') | translate }}</h1>
         <div class="flex items-center gap-1">
           <button
             type="button"

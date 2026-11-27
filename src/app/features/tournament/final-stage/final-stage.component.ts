@@ -188,7 +188,7 @@ const roundBase = (round: string) => round.replace(/ \d+$/, "");
           @for (grp of matchGroups(); track grp.label) {
             <div class="flex flex-col gap-2">
               <h3
-                class="text-xs font-extrabold uppercase tracking-wide text-gray-400"
+                class="text-xs font-semibold text-gray-400"
               >
                 {{ grp.label }}
               </h3>

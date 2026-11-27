@@ -36,7 +36,7 @@ import { TranslatePipe } from '@ngx-translate/core';
         <button class="w-9 h-9 flex items-center justify-center" (click)="cancel()">
           <span class="material-icons">close</span>
         </button>
-        <h1 class="font-bold">{{ (isEdit() ? 'TOURNAMENT_FORM.EDIT_TITLE' : 'TOURNAMENT_FORM.NEW_TITLE') | translate }}</h1>
+        <h1 class="font-semibold">{{ (isEdit() ? 'TOURNAMENT_FORM.EDIT_TITLE' : 'TOURNAMENT_FORM.NEW_TITLE') | translate }}</h1>
         <button class="text-primary-600 font-semibold disabled:text-gray-300" [disabled]="form.invalid || isSaving()" (click)="submit()">
           {{ (isSaving() ? 'COMMON.SAVING' : 'COMMON.SAVE') | translate }}
         </button>
@@ -81,7 +81,7 @@ import { TranslatePipe } from '@ngx-translate/core';
                 (click)="pickBanner(b.src)"
               >
                 <img [src]="b.src" alt="" class="w-full h-full object-cover" />
-                <span class="absolute left-1.5 bottom-0.5 text-[10px] leading-tight font-bold text-white drop-shadow truncate max-w-[90%]">{{ b.label | translate }}</span>
+                <span class="absolute left-1.5 bottom-0.5 text-[10px] leading-tight font-semibold text-white drop-shadow truncate max-w-[90%]">{{ b.label | translate }}</span>
                 @if (form.controls.image.value === b.src) {
                   <span class="absolute right-1 top-1 w-5 h-5 rounded-full bg-primary-500 text-white flex items-center justify-center">
                     <span class="material-icons text-[14px]">check</span>
@@ -158,6 +158,7 @@ import { TranslatePipe } from '@ngx-translate/core';
             <mat-option value="round_robin">{{ 'TOURNAMENT_TYPE.ROUND_ROBIN' | translate }}</mat-option>
             <mat-option value="knockout">{{ 'TOURNAMENT_TYPE.KNOCKOUT' | translate }}</mat-option>
             <mat-option value="group_knockout">{{ 'TOURNAMENT_TYPE.GROUP_KNOCKOUT' | translate }}</mat-option>
+            <mat-option value="double_elim">{{ 'TOURNAMENT_TYPE.DOUBLE_ELIM' | translate }}</mat-option>
             <mat-option value="team_match">{{ 'TOURNAMENT_TYPE.TEAM_MATCH' | translate }}</mat-option>
           </mat-select>
         </label>

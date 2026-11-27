@@ -32,6 +32,8 @@ import { ConfirmDialogComponent } from "../../../shared/components/confirm-dialo
 import { timeAgoKey } from "../../../shared/utils/time-ago.util";
 import { ResultCardSide, renderResultCard } from "../match-result-image.util";
 import { downloadBlob, shareImage } from "../../tournament/team-match/team-match-export.util";
+import { TelegramService } from "../../telegram/telegram.service";
+import { TelegramSendButtonComponent } from "../../telegram/telegram-send-button.component";
 
 /**
  * One-handed result entry: large +/- steppers (no keyboard), thumb-reachable Save button.
@@ -40,7 +42,7 @@ import { downloadBlob, shareImage } from "../../tournament/team-match/team-match
 @Component({
   selector: "app-result-entry",
   standalone: true,
-  imports: [CommonModule, EmptyStateComponent, LoadingSpinnerComponent, AppSelectComponent, TranslatePipe],
+  imports: [CommonModule, EmptyStateComponent, LoadingSpinnerComponent, AppSelectComponent, TranslatePipe, TelegramSendButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-dvh flex flex-col bg-white">
@@ -48,7 +50,7 @@ import { downloadBlob, shareImage } from "../../tournament/team-match/team-match
         <button class="w-9 h-9 flex items-center justify-center" (click)="goBack()">
           <span class="material-icons">arrow_back</span>
         </button>
-        <h1 class="font-bold ml-1">{{ 'RESULT_ENTRY.TITLE' | translate }}</h1>
+        <h1 class="font-semibold ml-1">{{ 'RESULT_ENTRY.TITLE' | translate }}</h1>
         @if (!saved() && match()?.status === 'completed') {
           <button
             type="button"
@@ -76,7 +78,7 @@ import { downloadBlob, shareImage } from "../../tournament/team-match/team-match
           <span class="w-14 h-14 rounded-full bg-primary-500 text-white flex items-center justify-center shadow-lg">
             <span class="material-icons text-[32px]">check</span>
           </span>
-          <h2 class="text-xl font-extrabold">{{ 'RESULT_ENTRY.SAVED_TITLE' | translate }}</h2>
+          <h2 class="text-xl font-semibold">{{ 'RESULT_ENTRY.SAVED_TITLE' | translate }}</h2>
           @if (previewUrl(); as url) {
             <img [src]="url" alt="" class="w-full rounded-xl shadow-xl border border-gray-100" />
           } @else {
@@ -89,6 +91,15 @@ import { downloadBlob, shareImage } from "../../tournament/team-match/team-match
             <button type="button" class="btn-secondary w-full flex items-center justify-center gap-2" (click)="downloadResult()">
               <span class="material-icons text-[20px]">download</span>{{ 'RESULT_ENTRY.DOWNLOAD_IMAGE' | translate }}
             </button>
+            @if (telegramAutoSent()) {
+              @if (auth.isAdmin()) {
+                <p class="text-xs text-primary-700 flex items-center justify-center gap-1">
+                  <span class="material-icons text-[16px]">check_circle</span>{{ 'TELEGRAM.AUTO_SENT' | translate }}
+                </p>
+              }
+            } @else {
+              <app-telegram-send-button [full]="true" [render]="imageFn" [caption]="telegramCaption()" [filename]="imageTitle() + '.png'" />
+            }
             <button type="button" class="btn-primary !bg-accent-red w-full flex items-center justify-center gap-2" (click)="goBack()">
               <span class="material-icons text-[20px]">format_list_bulleted</span>{{ 'RESULT_ENTRY.BACK_TO_LIST' | translate }}
             </button>
@@ -97,7 +108,7 @@ import { downloadBlob, shareImage } from "../../tournament/team-match/team-match
       } @else {
         <div class="flex-1 px-3 sm:px-4 py-6 sm:py-10 flex flex-col items-center gap-6">
           @if (roundText()) {
-            <div class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.25em] text-gray-400">{{ roundText() }}</div>
+            <div class="text-xs sm:text-sm font-semibold text-gray-400">{{ roundText() }}</div>
           }
 
           <div class="w-full max-w-3xl grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-6">
@@ -107,12 +118,12 @@ import { downloadBlob, shareImage } from "../../tournament/team-match/team-match
             [style.background-image]="panelBg('home')"
           >
             @if (isTeamMatch() && teamGroup(homeTeam())) {
-              <span class="rounded-full px-3 py-0.5 text-[11px] font-extrabold tracking-wider text-white" [style.background-color]="sideColor('home')">
-                {{ (teamGroup(homeTeam()) === 'A' ? 'TEAM_MATCH.GROUP_A' : 'TEAM_MATCH.GROUP_B') | translate | uppercase }}
+              <span class="rounded-full px-3 py-0.5 text-[11px] font-semibold text-white" [style.background-color]="sideColor('home')">
+                {{ (teamGroup(homeTeam()) === 'A' ? 'TEAM_MATCH.GROUP_A' : 'TEAM_MATCH.GROUP_B') | translate }}
               </span>
             }
             <div
-              class="w-16 h-16 sm:w-24 sm:h-24 rounded-full flex items-center justify-center overflow-hidden text-xl font-bold"
+              class="w-16 h-16 sm:w-24 sm:h-24 rounded-full flex items-center justify-center overflow-hidden text-xl font-semibold"
               [style.background-color]="homeAvatar().bg"
               [style.color]="homeAvatar().fg"
               [style.box-shadow]="'0 0 0 4px ' + sideColor('home')"
@@ -124,7 +135,7 @@ import { downloadBlob, shareImage } from "../../tournament/team-match/team-match
               }
             </div>
             <div class="text-center leading-tight">
-              <div class="font-extrabold text-base sm:text-xl">{{ match()!.homeTeamName ?? homeTeam()?.teamName }}</div>
+              <div class="font-semibold text-base sm:text-xl">{{ match()!.homeTeamName ?? homeTeam()?.teamName }}</div>
               @if (homeTeam()?.manager; as mgr) {
                 <div class="text-xs sm:text-sm text-gray-400 mt-0.5">{{ mgr }}</div>
               }
@@ -151,7 +162,7 @@ import { downloadBlob, shareImage } from "../../tournament/team-match/team-match
               >
                 <span class="material-icons text-[26px]">add</span>
               </button>
-              <div class="text-6xl sm:text-8xl font-black w-24 text-center tabular-nums leading-none py-1" [style.color]="scoreColor('home')">
+              <div class="text-6xl sm:text-8xl font-semibold w-24 text-center tabular-nums leading-none py-1" [style.color]="scoreColor('home')">
                 {{ homeScore() }}
               </div>
               <button
@@ -167,7 +178,7 @@ import { downloadBlob, shareImage } from "../../tournament/team-match/team-match
           </div>
 
           <div class="flex flex-col items-center gap-2">
-            <span class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-surface-muted text-gray-400 flex items-center justify-center text-sm sm:text-base font-black tracking-wider">VS</span>
+            <span class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-surface-muted text-gray-400 flex items-center justify-center text-sm sm:text-base font-semibold tracking-wider">VS</span>
           </div>
 
           <!-- Away -->
@@ -176,12 +187,12 @@ import { downloadBlob, shareImage } from "../../tournament/team-match/team-match
             [style.background-image]="panelBg('away')"
           >
             @if (isTeamMatch() && teamGroup(awayTeam())) {
-              <span class="rounded-full px-3 py-0.5 text-[11px] font-extrabold tracking-wider text-white" [style.background-color]="sideColor('away')">
-                {{ (teamGroup(awayTeam()) === 'A' ? 'TEAM_MATCH.GROUP_A' : 'TEAM_MATCH.GROUP_B') | translate | uppercase }}
+              <span class="rounded-full px-3 py-0.5 text-[11px] font-semibold text-white" [style.background-color]="sideColor('away')">
+                {{ (teamGroup(awayTeam()) === 'A' ? 'TEAM_MATCH.GROUP_A' : 'TEAM_MATCH.GROUP_B') | translate }}
               </span>
             }
             <div
-              class="w-16 h-16 sm:w-24 sm:h-24 rounded-full flex items-center justify-center overflow-hidden text-xl font-bold"
+              class="w-16 h-16 sm:w-24 sm:h-24 rounded-full flex items-center justify-center overflow-hidden text-xl font-semibold"
               [style.background-color]="awayAvatar().bg"
               [style.color]="awayAvatar().fg"
               [style.box-shadow]="'0 0 0 4px ' + sideColor('away')"
@@ -193,7 +204,7 @@ import { downloadBlob, shareImage } from "../../tournament/team-match/team-match
               }
             </div>
             <div class="text-center leading-tight">
-              <div class="font-extrabold text-base sm:text-xl">{{ match()!.awayTeamName ?? awayTeam()?.teamName }}</div>
+              <div class="font-semibold text-base sm:text-xl">{{ match()!.awayTeamName ?? awayTeam()?.teamName }}</div>
               @if (awayTeam()?.manager; as mgr) {
                 <div class="text-xs sm:text-sm text-gray-400 mt-0.5">{{ mgr }}</div>
               }
@@ -220,7 +231,7 @@ import { downloadBlob, shareImage } from "../../tournament/team-match/team-match
               >
                 <span class="material-icons text-[26px]">add</span>
               </button>
-              <div class="text-6xl sm:text-8xl font-black w-24 text-center tabular-nums leading-none py-1" [style.color]="scoreColor('away')">
+              <div class="text-6xl sm:text-8xl font-semibold w-24 text-center tabular-nums leading-none py-1" [style.color]="scoreColor('away')">
                 {{ awayScore() }}
               </div>
               <button
@@ -238,23 +249,23 @@ import { downloadBlob, shareImage } from "../../tournament/team-match/team-match
 
           @if (showPenalties()) {
             <div class="card !p-4 flex flex-col items-center gap-3 w-full max-w-sm">
-              <div class="text-xs font-bold uppercase tracking-wide text-gray-400">{{ 'RESULT_ENTRY.PENALTY_SHOOTOUT' | translate }}</div>
+              <div class="text-xs font-semibold text-gray-400">{{ 'RESULT_ENTRY.PENALTY_SHOOTOUT' | translate }}</div>
               <div class="flex items-center justify-center gap-8 w-full">
               <div class="flex flex-col items-center gap-1.5">
                 <button class="w-9 h-9 rounded-full bg-surface-muted flex items-center justify-center active:bg-gray-200" (click)="incPen('home')">
                   <span class="material-icons text-[18px]">expand_less</span>
                 </button>
-                <div class="text-3xl font-extrabold w-12 text-center tabular-nums">{{ penHome() }}</div>
+                <div class="text-3xl font-semibold w-12 text-center tabular-nums">{{ penHome() }}</div>
                 <button class="w-9 h-9 rounded-full bg-surface-muted flex items-center justify-center active:bg-gray-200" (click)="decPen('home')">
                   <span class="material-icons text-[18px]">expand_more</span>
                 </button>
               </div>
-                <div class="text-sm font-bold text-gray-300">{{ 'RESULT_ENTRY.PEN' | translate }}</div>
+                <div class="text-sm font-semibold text-gray-300">{{ 'RESULT_ENTRY.PEN' | translate }}</div>
               <div class="flex flex-col items-center gap-1.5">
                 <button class="w-9 h-9 rounded-full bg-surface-muted flex items-center justify-center active:bg-gray-200" (click)="incPen('away')">
                   <span class="material-icons text-[18px]">expand_less</span>
                 </button>
-                <div class="text-3xl font-extrabold w-12 text-center tabular-nums">{{ penAway() }}</div>
+                <div class="text-3xl font-semibold w-12 text-center tabular-nums">{{ penAway() }}</div>
                 <button class="w-9 h-9 rounded-full bg-surface-muted flex items-center justify-center active:bg-gray-200" (click)="decPen('away')">
                   <span class="material-icons text-[18px]">expand_more</span>
                 </button>
@@ -306,7 +317,7 @@ export class ResultEntryComponent {
   private teamAvatars = inject(TeamAvatarService);
   private tournamentService = inject(TournamentService);
   private resultService = inject(ResultService);
-  private auth = inject(AuthService);
+  auth = inject(AuthService);
   private translate = inject(TranslateService);
 
   private matchId = this.route.snapshot.paramMap.get("id")!;
@@ -388,7 +399,7 @@ export class ResultEntryComponent {
     const m = this.match();
     const type = this.tournamentType();
     if (!m || m.groupName) return false;
-    if (type !== "knockout" && type !== "group_knockout") return false;
+    if (type !== "knockout" && type !== "group_knockout" && type !== "double_elim") return false;
     return this.homeScore() === this.awayScore();
   });
 
@@ -460,6 +471,7 @@ export class ResultEntryComponent {
     if (m.groupName) return "groupStage";
     const type = this.tournamentType();
     if (type === "group_knockout" || type === "knockout") return "finalStage";
+    if (type === "double_elim") return "doubleElim";
     if (type === "team_match") return "teamMatch";
     return "results";
   }
@@ -536,6 +548,11 @@ export class ResultEntryComponent {
       this.imageCache = null;
       this.saved.set(true);
       void this.resultImage().then((b) => this.previewUrl.set(URL.createObjectURL(b))).catch(() => undefined);
+      // Post the card to the Telegram group when the admin turned that on; never blocks the save.
+      this.telegramAutoSent.set(false);
+      void this.telegram
+        .autoSendResult(this.resultImage(), this.telegramCaption(), this.imageTitle() + ".png")
+        .then((sent) => this.telegramAutoSent.set(sent));
     } finally {
       this.isSaving.set(false);
     }
@@ -642,7 +659,18 @@ export class ResultEntryComponent {
     return this.imageCache;
   }
 
-  private imageTitle(): string {
+  private telegram = inject(TelegramService);
+  telegramAutoSent = signal(false);
+  /** Bound to the Telegram button so it sends the same card as Download. */
+  imageFn = () => this.resultImage();
+
+  /** "Pession Cup Mini SS2 · Vòng 1\nTeam 3 4-0 Team 6" */
+  telegramCaption(): string {
+    const head = [this.tournament()?.name, this.roundText()].filter(Boolean).join(" · ");
+    return (head ? head + "\n" : "") + this.imageTitle();
+  }
+
+  imageTitle(): string {
     const m = this.match();
     return `${m?.homeTeamName ?? ""} ${this.homeScore()}-${this.awayScore()} ${m?.awayTeamName ?? ""}`.trim();
   }
