@@ -147,6 +147,28 @@ export const routes: Routes = [
     canActivate: [authGuard, adminGuard],
     title: 'Ôn thi CCAF',
   },
+  {
+    // Second question bank, same component; route data picks the bank (see CcafQuizComponent).
+    path: 'ccaf/2',
+    loadComponent: () => import('./features/ccaf/ccaf-quiz.component').then((m) => m.CcafQuizComponent),
+    canActivate: [authGuard, adminGuard],
+    data: { bank: 2 },
+    title: 'Ôn thi CCAF · Bộ 2',
+  },
+  {
+    // Mock exam (timed, random draw) for each bank — see CcafExamComponent.
+    path: 'ccaf/thi',
+    loadComponent: () => import('./features/ccaf/ccaf-exam.component').then((m) => m.CcafExamComponent),
+    canActivate: [authGuard, adminGuard],
+    title: 'Thi thử CCAF',
+  },
+  {
+    path: 'ccaf/2/thi',
+    loadComponent: () => import('./features/ccaf/ccaf-exam.component').then((m) => m.CcafExamComponent),
+    canActivate: [authGuard, adminGuard],
+    data: { bank: 2 },
+    title: 'Thi thử CCAF · Bộ 2',
+  },
   { path: 't/:id', redirectTo: 'tournaments/:id' },
   { path: '**', redirectTo: '' },
 ];
